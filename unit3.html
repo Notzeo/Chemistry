@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3: Halides (Haloalkanes and Haloarenes)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- General Styling (Matching Theme) --- */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #fce4ec; /* Softest Pink */
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #e040fb; /* Purple accent */
+            border-bottom: 3px solid #ff4081; /* Pink line */
+            padding-bottom: 5px;
+            text-align: center;
+            font-size: 2.8em;
+            margin-bottom: 5px;
+        }
+        
+        h2 { 
+            color: #d81b60; /* Deep pink for section headings */
+            border-left: 5px solid #ffcdd2; /* Cute left border */
+            padding-left: 10px;
+            margin-top: 30px;
+            font-size: 1.6em;
+            font-weight: 700;
+        }
+        
+        h3 {
+            color: #8e24aa; /* Medium purple for subheadings */
+            margin-top: 20px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        
+        h4 {
+            color: #5d2b85;
+            margin-top: 15px;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        /* Note Box Style */
+        .note-box { 
+            background-color: #ffffff; /* White background for better readability */
+            border: 1px solid #ffcdd2;
+            border-radius: 10px;
+            padding: 20px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Highlight Key Words (for all bolded text) */
+        .highlight { 
+            color: #ff4081; /* Bright pink highlight */
+            font-weight: 700;
+        }
+        
+        /* Example/Equation Block Styling */
+        .example, .math-block {
+            background-color: #fff8e1; /* Soft yellow for examples */
+            border-left: 4px solid #ffb74d;
+            padding: 12px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+        th, td {
+            padding: 10px 8px;
+            text-align: left;
+            border: 1px solid #f8bbd0;
+        }
+        th {
+            background-color: #f8bbd0;
+            color: #4a148c;
+            font-weight: 700;
+        }
+        tr:nth-child(even) {
+            background-color: #fce4ec;
+        }
+        
+        ul, ol {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        
+        .reaction-scheme {
+            font-family: monospace;
+            white-space: pre-wrap;
+            background-color: #f3e5f5; /* Lighter purple */
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px dashed #ce93d8;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📘 Unit 3: Halides (Haloalkanes and Haloarenes)</h1>
+    
+    </header>
+
+    <div class="note-box">
+        <h2>1. General Introduction, Classification, and Bonding</h2>
+        
+        <h3>1.1 Definition and General Formula</h3>
+        <ul>
+            <li>**Halides** are organic compounds derived from hydrocarbons where one or more hydrogen atoms have been replaced by a halogen atom ($\text{X} = \text{F}, \text{Cl}, \text{Br}, \text{I}$).</li>
+            <li>**Alkyl Halides (Haloalkanes):** $\text{R}-\text{X}$ (Halogen attached to an $\text{sp}^3$ carbon).</li>
+            <li>**Aryl Halides (Haloarenes):** $\text{Ar}-\text{X}$ (Halogen attached directly to an $\text{sp}^2$ carbon of a benzene ring).</li>
+        </ul>
+
+        <h3>1.2 Classification Based on the Carbon-Halogen Bond</h3>
+        <table>
+            <thead>
+                <tr><th>Class</th><th>Structure</th><th>C Hybridization</th><th>Example</th><th>Reactivity Note</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>**Alkyl** ($1^\circ, 2^\circ, 3^\circ$)</td>
+                    <td>$\text{R}-\text{CH}_2-\text{X}$</td>
+                    <td>$\text{sp}^3$</td>
+                    <td>$\text{CH}_3\text{CH}_2\text{Cl}$ (Chloroethane)</td>
+                    <td>Good for $\text{S}_{\text{N}}$ and $\text{E}$ reactions.</td>
+                </tr>
+                <tr>
+                    <td>**Allylic**</td>
+                    <td>$\text{C}=\text{C}-\text{CH}_2-\text{X}$</td>
+                    <td>$\text{sp}^3$</td>
+                    <td>$\text{CH}_2=\text{CHCH}_2\text{Br}$ (Allyl bromide)</td>
+                    <td><span class="highlight">Highly reactive</span> toward $\text{S}_{\text{N}}1$ (resonance stabilized $\text{C}^+$).</td>
+                </tr>
+                <tr>
+                    <td>**Benzylic**</td>
+                    <td>$\text{Ar}-\text{CH}_2-\text{X}$</td>
+                    <td>$\text{sp}^3$</td>
+                    <td>$\text{C}_6\text{H}_5\text{CH}_2\text{Cl}$ (Benzyl chloride)</td>
+                    <td><span class="highlight">Highly reactive</span> toward $\text{S}_{\text{N}}1$ (resonance stabilized $\text{C}^+$).</td>
+                </tr>
+                <tr>
+                    <td>**Vinyl**</td>
+                    <td>$\text{C}=\text{CH}-\text{X}$</td>
+                    <td>$\text{sp}^2$</td>
+                    <td>$\text{CH}_2=\text{CHBr}$ (Vinyl bromide)</td>
+                    <td><span class="highlight">Very low reactivity</span> towards $\text{S}_{\text{N}}$ and $\text{E}$ reactions.</td>
+                </tr>
+                <tr>
+                    <td>**Aryl**</td>
+                    <td>$\text{Ar}-\text{X}$</td>
+                    <td>$\text{sp}^2$</td>
+                    <td>$\text{C}_6\text{H}_5\text{Cl}$ (Chlorobenzene)</td>
+                    <td><span class="highlight">Very low reactivity</span> towards $\text{S}_{\text{N}}$ and $\text{E}$ reactions.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>1.3 Nature of the $\text{C}-\text{X}$ Bond</h3>
+        <ul>
+            <li>The carbon-halogen bond is **polar covalent**. Halogens ($\text{X}$) are significantly more electronegative than carbon ($\text{C}$).</li>
+            <li class="math-block">$$\text{C}^{\delta+} \leftarrow \text{X}^{\delta-}$$</li>
+            <li>**Bond Strength:** Decreases as the size of the halogen increases: $\mathbf{\text{C}-\text{F} > \text{C}-\text{Cl} > \text{C}-\text{Br} > \text{C}-\text{I}}$.</li>
+            <li>**Reactivity:** The general reactivity order for the same alkyl group is dictated by bond strength: <span class="highlight">$\mathbf{\text{R}-\text{I} > \text{R}-\text{Br} > \text{R}-\text{Cl} > \text{R}-\text{F}}$</span>.</li>
+        </ul>
+    </div>
+    
+    <hr>
+
+    <div class="note-box">
+        <h2>2. Alkyl Halides ($\text{R}-\text{X}$)</h2>
+
+        <h3>2.1 Nomenclature and Types</h3>
+        <ul>
+            <li>**Primary ($1^\circ$):** Halogen attached to a $\text{CH}_2$ group ($\text{RCH}_2\text{X}$).</li>
+            <li>**Secondary ($2^\circ$):** Halogen attached to a $\text{CH}$ group ($\text{R}_2\text{CHX}$).</li>
+            <li>**Tertiary ($3^\circ$):** Halogen attached to a carbon atom with no hydrogen ($\text{R}_3\text{CX}$).</li>
+        </ul>
+        
+        <h3>2.2 Preparation Methods</h3>
+        <h4>From Alcohols ($\text{R}-\text{OH}$):</h4>
+        <div class="reaction-scheme">
+            1. Using Hydrogen Halides ($\text{HX}$): (Lucas Test)
+            $$\text{R}-\text{OH} + \text{HCl} \xrightarrow{\text{Anhydrous } \text{ZnCl}_2} \text{R}-\text{Cl} + \text{H}_2\text{O}$$
+            2. Using Thionyl Chloride ($\text{SOCl}_2$): (Darzen's Method - High Purity)
+            $$\text{R}-\text{OH} + \text{SOCl}_2 \xrightarrow{\text{Pyridine}} \text{R}-\text{Cl} + \text{SO}_2 \uparrow + \text{HCl} \uparrow$$
+        </div>
+        <h4>From Alkenes:</h4>
+        <div class="reaction-scheme">
+            1. Addition of $\text{HX}$: <span class="highlight">Markovnikov's Rule</span> (H adds to the carbon with the most H's).
+            $$\text{CH}_3\text{CH}=\text{CH}_2 + \text{HBr} \rightarrow \text{CH}_3\text{CH}(\text{Br})\text{CH}_3 \text{ (2-Bromopropane)}$$
+            2. Peroxide Effect: <span class="highlight">Anti-Markovnikov</span> (Only for $\text{HBr}$ in the presence of peroxides).
+            $$\text{CH}_3\text{CH}=\text{CH}_2 + \text{HBr} \xrightarrow{\text{Peroxide}} \text{CH}_3\text{CH}_2\text{CH}_2\text{Br} \text{ (1-Bromopropane)}$$
+        </div>
+        <h4>Halogen Exchange Reactions:</h4>
+        <div class="reaction-scheme">
+            1. **Finkelstein Reaction** (For $\text{R}-\text{I}$):
+            $$\text{R}-\text{Cl} + \text{NaI} \xrightarrow{\text{Dry Acetone}} \text{R}-\text{I} + \text{NaCl} \downarrow$$
+            2. **Swarts Reaction** (For $\text{R}-\text{F}$):
+            $$2\text{R}-\text{Cl} + \text{AgF} \rightarrow 2\text{R}-\text{F} + \text{AgCl}$$
+        </div>
+
+        <h3>2.3 Physical Properties</h3>
+        <ul>
+            <li>**Boiling Point (B.P.):** Increases with molecular mass ($\text{R}-\text{I} > \text{R}-\text{Br} > \text{R}-\text{Cl} > \text{R}-\text{F}$). Decreases with branching.</li>
+            <li>**Density:** Increases with molecular mass ($\text{R}-\text{I} > \text{R}-\text{Br} > \text{R}-\text{Cl}$).</li>
+            <li>**Solubility:** Immiscible in water (due to inability to form strong H-bonds) but soluble in non-polar organic solvents.</li>
+        </ul>
+        
+        <h3>2.4 Chemical Properties and Reactivity</h3>
+        
+        <h4>A. Nucleophilic Substitution ($\text{S}_{\text{N}}$)</h4>
+        <p>The $\text{C}^{\delta+}-\text{X}^{\delta-}$ bond makes the carbon an electrophilic center susceptible to nucleophiles ($\text{Nu}^-$).</p>
+        <table>
+            <thead>
+                <tr><th>Reagent</th><th>Product</th><th>Reaction Type</th><th>Key Example</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>$\text{Aqueous KOH}$</td><td>$\text{R}-\text{OH}$ (Alcohol)</td><td>Hydrolysis</td><td>$\text{CH}_3\text{Cl} + \text{KOH}(\text{aq}) \rightarrow \text{CH}_3\text{OH} + \text{KCl}$</td></tr>
+                <tr><td>$\text{NaOR}$</td><td>$\text{R}-\text{O}-\text{R}'$ (Ether)</td><td>Williamson's Synthesis</td><td>$\text{CH}_3\text{CH}_2\text{Br} + \text{NaOCH}_3 \rightarrow \text{CH}_3\text{CH}_2\text{OCH}_3$</td></tr>
+                <tr><td>$\text{KCN}$</td><td>$\text{R}-\text{CN}$ (Nitrile)</td><td>Chain Extension</td><td>$\text{R}-\text{Br} + \text{KCN} \rightarrow \text{R}-\text{CN} + \text{KBr}$</td></tr>
+                <tr><td>$\text{AgCN}$</td><td>$\text{R}-\text{NC}$ (Isocyanide)</td><td>Ambidentate Ligand Rxn</td><td><span class="highlight">Bonding through the less electronegative atom</span> (AgCN is covalent).</td></tr>
+            </tbody>
+        </table>
+        
+        <h4>B. Elimination Reactions ($\text{E}$)</h4>
+        <p>Undergo **dehydrohalogenation** with a strong base (like **alcoholic $\text{KOH}$**).</p>
+        <div class="reaction-scheme">
+            $$\text{RCH}_2\text{CH}_2\text{X} + \text{KOH}(\text{alc}) \xrightarrow{\text{Heat}} \text{RCH}=\text{CH}_2 + \text{KX} + \text{H}_2\text{O}$$
+            <p><span class="highlight">**Saytzeff's Rule:**</span> The most substituted (most stable) alkene product is the major product.</p>
+        </div>
+        
+        <h4>C. Reaction with Metals</h4>
+        <div class="reaction-scheme">
+            1. Formation of **Grignard Reagents**:
+            $$\text{R}-\text{X} + \text{Mg} \xrightarrow{\text{Dry Ether}} \mathbf{\text{R}-\text{Mg}-\text{X} \text{ (Alkylmagnesium Halide)}}$$
+            2. **Wurtz Reaction** (Coupling):
+            $$2\text{R}-\text{X} + 2\text{Na} \xrightarrow{\text{Dry Ether}} \text{R}-\text{R} + 2\text{NaX}$$
+        </div>
+    </div>
+    
+    <hr>
+
+    <div class="note-box">
+        <h2>3. Aryl Halides ($\text{Ar}-\text{X}$)</h2>
+
+        <h3>3.1 Nature of the $\text{C}-\text{X}$ Bond and Reduced Reactivity</h3>
+        <p>Aryl halides show <span class="highlight">significantly reduced reactivity</span> toward Nucleophilic Substitution ($\text{S}_{\text{N}}$) due to:</p>
+        <ol>
+            <li>**Resonance Effect:** Lone pair on the halogen delocalizes into the ring, imparting a **partial double bond character** to the $\text{C}-\text{X}$ bond, making it shorter and stronger.</li>
+            <li>**Hybridization Difference:** The carbon is **$\mathbf{\text{sp}^2}$ hybridized** (33% $s$-character) which is more electronegative than the $\text{sp}^3$ carbon in alkyl halides (25% $s$-character). This tightens the $\text{C}-\text{X}$ bond.</li>
+            <li>**Instability of Phenyl Cation:** The intermediate ($\text{S}_{\text{N}}1$) would be a highly unstable $\text{C}_{\text{sp}^2}^+$ phenyl carbocation.</li>
+        </ol>
+
+        <h3>3.2 Preparation Methods</h3>
+        <div class="reaction-scheme">
+            1. **Halogenation of Benzene** ($\text{EAS}$):
+            $$\text{C}_6\text{H}_6 + \text{Cl}_2 \xrightarrow{\text{FeCl}_3} \text{C}_6\text{H}_5\text{Cl} + \text{HCl}$$
+            2. **Sandmeyer Reaction** (For $\text{Ar}-\text{Cl}, \text{Ar}-\text{Br}$):
+            $$\text{Ar}-\text{NH}_2 \xrightarrow{\text{NaNO}_2/\text{HX}} \text{Ar}-\text{N}_2^+\text{X}^- \xrightarrow{\text{CuX}} \text{Ar}-\text{X} + \text{N}_2 \uparrow$$
+            3. **Balz–Schiemann Reaction** (For $\text{Ar}-\text{F}$):
+            $$\text{Ar}-\text{N}_2^+\text{Cl}^- \xrightarrow{\text{HBF}_4} \text{Ar}-\text{F} + \text{BF}_3 + \text{N}_2 \uparrow$$
+        </div>
+
+        <h3>3.3 Important Reactions</h3>
+        <ul>
+            <li>**Nucleophilic Aromatic Substitution ($\text{SNAr}$):** Only possible under harsh conditions or if strong **Electron-Withdrawing Groups (EWGs)** (e.g., $-\text{NO}_2$) are $\mathbf{\text{ortho}}$ or $\mathbf{\text{para}}$ to the halogen, stabilizing the intermediate $\text{Meisenheimer \ complex}$.</li>
+            <li>**Wurtz–Fittig Reaction:** Coupling of $\mathbf{\text{R}-\text{X}}$ and $\mathbf{\text{Ar}-\text{X}}$:
+                $$\text{R}-\text{X} + \text{Ar}-\text{X} + 2\text{Na} \xrightarrow{\text{Dry Ether}} \text{R}-\text{Ar} + 2\text{NaX}$$</li>
+            <li>**Fittig Reaction:** Coupling of $\mathbf{\text{two } \text{Ar}-\text{X}}$:
+                $$2\text{Ar}-\text{X} + 2\text{Na} \xrightarrow{\text{Dry Ether}} \text{Ar}-\text{Ar} + 2\text{NaX}$$</li>
+        </ul>
+    </div>
+
+    <hr>
+
+    <div class="note-box">
+        <h2>4. Vinyl and Allyl Halides: Structure and Reactivity</h2>
+
+        <h3>4.1 Vinyl Halides ($\text{C}=\text{CH}-\text{X}$)</h3>
+        <ul>
+            <li>**Structure:** Halogen attached directly to an $\mathbf{\text{sp}^2}$ carbon of a double bond.</li>
+            <li>**Reactivity:** <span class="highlight">Extremely low</span> toward $\text{S}_{\text{N}}$ (reasons same as Aryl Halides).</li>
+        </ul>
+        
+        <h3>4.2 Allyl Halides ($\text{C}=\text{C}-\text{CH}_2-\text{X}$)</h3>
+        <ul>
+            <li>**Structure:** Halogen attached to an $\mathbf{\text{sp}^3}$ carbon *adjacent* to a double bond.</li>
+            <li>**Reactivity:** <span class="highlight">Highly reactive</span> toward $\text{S}_{\text{N}}1$.</li>
+            <li>**Reason for High Reactivity:** The intermediate $\mathbf{\text{allyl \ carbocation}}$ ($\text{CH}_2=\text{CH}-\text{CH}_2^+$) is greatly stabilized by **resonance** (charge delocalization).</li>
+            <li><span class="highlight">**Note:**</span> **Benzyl Halides** ($\text{Ar}-\text{CH}_2-\text{X}$) also show high $\text{S}_{\text{N}}1$ reactivity due to resonance stabilization of the **benzyl carbocation**.</li>
+        </ul>
+    </div>
+    
+    <hr>
+
+    <div class="note-box">
+        <h2>5. Mechanism of Nucleophilic Substitution Reactions</h2>
+        
+        <h3>5.1 $\text{S}_{\text{N}}1$ Mechanism (Substitution Nucleophilic Unimolecular)</h3>
+        <ul>
+            <li>**Steps:** **Two-step process** (ionization then attack).</li>
+            <li>**Rate Law:** $\mathbf{\text{Rate} = k[\text{R}-\text{X}]}$ (Unimolecular, independent of $\text{Nu}^-$).</li>
+            <li>**Intermediate:** Planar **Carbocation** ($\text{sp}^2$).</li>
+            <li>**Substrate Preference:** <span class="highlight">$\mathbf{3^\circ > 2^\circ > 1^\circ}$</span> (Favors carbocation stability).</li>
+            <li>**Stereochemistry:** **Racemization** (Attack from both faces of the planar carbocation).</li>
+            <li>**Solvent:** **Polar Protic Solvents** ($\text{H}_2\text{O}, \text{EtOH}$) stabilize the $\text{C}^+$ intermediate.</li>
+        </ul>
+        <div class="example">
+            <p style="font-weight: bold;">Stepwise Mechanism (Example: $\text{t}$-Butyl Bromide):</p>
+            1. **Step 1 (Slow/Rate-Determining):** Ionization.
+            $$\mathbf{(\text{CH}_3)_3\text{C}-\text{Br}} \xrightarrow{\text{Slow}} \mathbf{(\text{CH}_3)_3\text{C}^+} + \text{Br}^-$$
+            2. **Step 2 (Fast):** Nucleophilic Attack.
+            $$\mathbf{(\text{CH}_3)_3\text{C}^+} + \text{Nu}^- \xrightarrow{\text{Fast}} \mathbf{(\text{CH}_3)_3\text{C}-\text{Nu}}$$
+            
+        </div>
+
+        <h3>5.2 $\text{S}_{\text{N}}2$ Mechanism (Substitution Nucleophilic Bimolecular)</h3>
+        <ul>
+            <li>**Steps:** **One-step, concerted process**.</li>
+            <li>**Rate Law:** $\mathbf{\text{Rate} = k[\text{R}-\text{X}][\text{Nu}^-]}$ (Bimolecular, dependent on both $\text{R}-\text{X}$ and $\text{Nu}^-$).</li>
+            <li>**Intermediate:** Single **Transition State** (5 groups around $\text{C}$).</li>
+            <li>**Substrate Preference:** <span class="highlight">$\mathbf{\text{CH}_3\text{X} > 1^\circ > 2^\circ > 3^\circ}$</span> (Favors low steric hindrance).</li>
+            <li>**Stereochemistry:** **Inversion of Configuration** ($\mathbf{\text{Walden Inversion}}$), due to obligatory backside attack.</li>
+            <li>**Solvent:** **Polar Aprotic Solvents** ($\text{DMSO}, \text{DMF}, \text{Acetone}$) enhance nucleophile reactivity.</li>
+        </ul>
+        <div class="example">
+            <p style="font-weight: bold;">One-Step Concerted Reaction (Example: Methyl Chloride):</p>
+            $$\text{Nu}^- + \text{CH}_3-\text{Cl} \xrightarrow{\text{Slow}} [\text{Nu}\cdots\text{CH}_3\cdots\text{Cl}]^\ddagger \text{ (Transition State)} \rightarrow \text{CH}_3-\text{Nu} + \text{Cl}^-$$
+            
+        </div>
+    </div>
+    
+    <hr>
+
+    <div class="note-box">
+        <h2>6. Factors Affecting $\text{S}_{\text{N}}1$ and $\text{S}_{\text{N}}2$ Reactions</h2>
+        <table>
+            <thead>
+                <tr><th>Factor</th><th>Effect on $\text{S}_{\text{N}}1$ Rate</th><th>Effect on $\text{S}_{\text{N}}2$ Rate</th><th>Explanation</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>**Substrate Structure**</td>
+                    <td>$\mathbf{3^\circ > 2^\circ > 1^\circ}$</td>
+                    <td>$\mathbf{1^\circ > 2^\circ > 3^\circ}$</td>
+                    <td>$\text{S}_{\text{N}}1$ favors $\mathbf{\text{carbocation stability}}$; $\text{S}_{\text{N}}2$ favors $\mathbf{\text{low steric hindrance}}$.</td>
+                </tr>
+                <tr>
+                    <td>**Nucleophile Strength**</td>
+                    <td>No effect (Rate independent of $\text{Nu}^-$).</td>
+                    <td>**Stronger** $\text{Nu}^-$ increases rate.</td>
+                    <td>$\text{S}_{\text{N}}2$ is bimolecular, involving $\text{Nu}^-$ in the rate-determining step ($\text{RDS}$).</td>
+                </tr>
+                <tr>
+                    <td>**Leaving Group (L.G.)**</td>
+                    <td>Better L.G. increases rate.</td>
+                    <td>Better L.G. increases rate.</td>
+                    <td>Good L.G.'s are stable, <span class="highlight">weak bases</span> ($\text{I}^- > \text{Br}^- > \text{Cl}^-$). Affects bond-breaking step in both.</td>
+                </tr>
+                <tr>
+                    <td>**Solvent Type**</td>
+                    <td>**Polar Protic** ($\text{H}_2\text{O}, \text{EtOH}$)</td>
+                    <td>**Polar Aprotic** ($\text{DMSO}, \text{DMF}$)</td>
+                    <td>P.P.S. stabilizes the $\text{C}^+$ intermediate; P.A.S. activates the nucleophile (by not solvating it).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>7. Comparison Between $\text{S}_{\text{N}}1$ and $\text{S}_{\text{N}}2$ Mechanisms</h3>
+        <table>
+            <thead>
+                <tr><th>Feature</th><th>$\text{S}_{\text{N}}1$ (Unimolecular)</th><th>$\text{S}_{\text{N}}2$ (Bimolecular)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Kinetics (Order)</td><td>First-order ($\text{Rate} \propto [\text{R}-\text{X}]$)</td><td>Second-order ($\text{Rate} \propto [\text{R}-\text{X}][\text{Nu}^-]$)</td></tr>
+                <tr><td>Number of Steps</td><td>Two steps</td><td>One concerted step</td></tr>
+                <tr><td>Intermediate</td><td><span class="highlight">Carbocation</span> (Planar)</td><td>None (single Transition State)</td></tr>
+                <tr><td>Stereochemistry</td><td><span class="highlight">Racemization</span></td><td><span class="highlight">Inversion</span> (Walden Inversion)</td></tr>
+                <tr><td>Reactivity Order</td><td>$3^\circ > 2^\circ > 1^\circ$</td><td>$1^\circ > 2^\circ > 3^\circ$</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <hr>
+    
+    <div class="note-box">
+        <h2>8. Stereochemical Aspects</h2>
+        
+        <h3>8.1 Inversion of Configuration (Walden Inversion)</h3>
+        <ul>
+            <li>Occurs in the **$\mathbf{\text{S}_{\text{N}}2 \text{ mechanism}}$** at a chiral center.</li>
+            <li>The nucleophile attacks from the **backside** ($\mathbf{180^\circ}$ opposite the leaving group), resulting in a product with the opposite configuration (e.g., $\text{S} \to \text{R}$).</li>
+        </ul>
+
+        <h3>8.2 Racemization and Retention of Configuration</h3>
+        <ul>
+            <li>**Racemization:** Occurs in the **$\mathbf{\text{S}_{\text{N}}1 \text{ mechanism}}$** at a chiral center. The planar carbocation intermediate allows **equal probability** of attack from both faces, yielding a **racemic mixture** (50% retained, 50% inverted product).</li>
+            <li>**Retention:** The product has the same configuration as the reactant. This is observed in reactions where bond cleavage and formation occur on the same side, such as **Substitution Nucleophilic Internal ($\text{S}_{\text{N}}i$)** (e.g., $\text{R}-\text{OH} + \text{SOCl}_2$ *without* pyridine).</li>
+        </ul>
+    </div>
+    
+    <hr>
+
+    <div class="note-box">
+        <h2>9. Important Named Reactions (Summary)</h2>
+        <table>
+            <thead>
+                <tr><th>Reaction Name</th><th>Reactants and Conditions</th><th>Product Type</th><th>Mechanism Note</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>**Wurtz Reaction**</td><td>$2\text{R}-\text{X} + 2\text{Na} \xrightarrow{\text{Dry Ether}}$</td><td>Symmetrical Alkanes ($\text{R}-\text{R}$)</td><td>Coupling via free radical/organometallic intermediate.</td></tr>
+                <tr><td>**Wurtz–Fittig**</td><td>$\text{R}-\text{X} + \text{Ar}-\text{X} + 2\text{Na} \xrightarrow{\text{Dry Ether}}$</td><td>Alkylbenzenes ($\text{R}-\text{Ar}$)</td><td>Coupling of alkyl and aryl groups.</td></tr>
+                <tr><td>**Finkelstein**</td><td>$\text{R}-\text{Cl} + \text{NaI} \xrightarrow{\text{Acetone}}$</td><td>Alkyl Iodides ($\text{R}-\text{I}$)</td><td>Halogen exchange ($\text{S}_{\text{N}}2$). Driven by $\text{NaCl}$ precipitation.</td></tr>
+                <tr><td>**Sandmeyer**</td><td>$\text{Ar}-\text{N}_2^+\text{X}^- \xrightarrow{\text{CuX}}$</td><td>Aryl Halides ($\text{Ar}-\text{X}$)</td><td>Conversion of diazonium salts using cuprous halide.</td></tr>
+                <tr><td>**Balz–Schiemann**</td><td>$\text{Ar}-\text{N}_2^+\text{BF}_4^- \xrightarrow{\text{Heat}}$</td><td>Aryl Fluorides ($\text{Ar}-\text{F}$)</td><td>Thermal decomposition of fluoroborate salts.</td></tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <hr>
+    
+    <div class="note-box">
+        <h2>10. Applications of Halides</h2>
+        <ul>
+            <li>**Solvents:** **Dichloromethane** ($\text{CH}_2\text{Cl}_2$) and **Chloroform** ($\text{CHCl}_3$) are widely used industrial and lab solvents.</li>
+            <li>**Anaesthetics:** **Halothane** ($\text{CF}_3\text{CHBrCl}$) and other fluorinated ethers are modern anaesthetics.</li>
+            <li>**Reagents:** **Grignard reagents** ($\text{R}-\text{Mg}-\text{X}$) are critical in organic synthesis for forming $\mathbf{\text{C}-\text{C} \text{ bonds}}$.</li>
+            <li>**Polymers:** **Vinyl chloride** ($\text{CH}_2=\text{CHCl}$) is the monomer for **PVC** (Polyvinyl Chloride). **Teflon** is derived from $\text{CF}_2=\text{CF}_2$.</li>
+            <li>**Pesticides:** $\text{DDT}$ (Dichloro Diphenyl Trichloroethane) was historically a famous insecticide.</li>
+        </ul>
+    </div>
+    
+    <hr>
+
+    <div class="note-box">
+        <h2>11. Practice Questions and Examples (Conceptual)</h2>
+        
+        <h3>Conceptual Short Questions</h3>
+        <p><strong>Q1: Why are $\text{CH}_3-\text{I}$ and $\text{CH}_3-\text{Cl}$ approximately equally reactive towards the $\text{S}_{\text{N}}2$ mechanism?</strong></p>
+        <p><strong>A:</strong> While $\text{C}-\text{I}$ is weaker (making $\text{I}^-$ a better leaving group), the primary factor controlling the $\text{S}_{\text{N}}2$ rate for $1^\circ$ halides is the $\mathbf{\text{leaving \ group \ ability}}$. For methyl/primary groups, **steric hindrance is minimal**. The $\text{C}-\text{I}$ bond's weakness is partially offset by the greater $\mathbf{\text{nucleophilicity} \text{ of } \text{I}^-}$ in the transition state, leading to only slightly faster or similar rates compared to $\text{R}-\text{Cl}$.</p>
+        
+        <p><strong>Q2: Why does the presence of an $\text{EWG}$ (like $-\text{NO}_2$) at the ortho and para positions of an aryl halide increase its reactivity toward nucleophilic substitution ($\text{SNAr}$)?</strong></p>
+        <p><strong>A:</strong> The $\text{EWG}$ stabilizes the $\mathbf{\text{negative \ charge}}$ in the intermediate $\mathbf{\text{Meisenheimer \ complex}}$ (anion) formed during the $\text{SNAr}$ mechanism through **resonance**. This resonance stabilization significantly lowers the activation energy barrier, making the typically difficult $\text{SNAr}$ reaction feasible.</p>
+    </div>
+    
+    <footer>
+        <p style="text-align: center; color: #777; margin-top: 30px;">Little by little, a little becomes a lot. Keep going! ❤️</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

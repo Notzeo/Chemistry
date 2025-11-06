@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2: Coordination Chemistry – I</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- General Styling (Matching Theme) --- */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #fce4ec; /* Softest Pink */
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #e040fb; /* Purple accent */
+            border-bottom: 3px solid #ff4081; /* Pink line */
+            padding-bottom: 5px;
+            text-align: center;
+            font-size: 2.8em;
+            margin-bottom: 5px;
+        }
+        
+        h2 { 
+            color: #d81b60; /* Deep pink for section headings */
+            border-left: 5px solid #ffcdd2; /* Cute left border */
+            padding-left: 10px;
+            margin-top: 30px;
+            font-size: 1.6em;
+            font-weight: 700;
+        }
+        
+        h3 {
+            color: #8e24aa; /* Medium purple for subheadings */
+            margin-top: 20px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        
+        h4 {
+            color: #5d2b85;
+            margin-top: 15px;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        /* Note Box Style */
+        .note-box { 
+            background-color: #ffffff; /* White background for better readability */
+            border: 1px solid #ffcdd2;
+            border-radius: 10px;
+            padding: 20px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Highlight Key Words (for all bolded text) */
+        .highlight { 
+            color: #ff4081; /* Bright pink highlight */
+            font-weight: 700;
+        }
+        
+        /* Example/Equation Block Styling */
+        .example, .math-block {
+            background-color: #fff8e1; /* Soft yellow for examples */
+            border-left: 4px solid #ffb74d;
+            padding: 12px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+        th, td {
+            padding: 10px 8px;
+            text-align: left;
+            border: 1px solid #f8bbd0;
+        }
+        th {
+            background-color: #f8bbd0;
+            color: #4a148c;
+            font-weight: 700;
+        }
+        tr:nth-child(even) {
+            background-color: #fce4ec;
+        }
+
+        /* SVG Specific Styling */
+        svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 10px auto;
+        }
+        .metal {fill: #8e24aa;} .ligand {fill: #d81b60;}.bond {stroke: #555; stroke-width: 1.5;}
+        .orbital {font-size: 10px; fill: black;} .hybrid {fill: #e040fb;} .box {stroke: black; stroke-width: 1; fill: none;}
+        .hybrid-box {fill: #ff4081; stroke: #8e24aa;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎯 Unit 2: Coordination Chemistry – I</h1>
+    </header>
+
+    <div class="note-box">
+        <h2>1. Introduction</h2>
+        <p>A coordination compound or complex is a substance in which a **central metal atom or ion** (typically a transition metal) is attached to a group of surrounding molecules or ions, called **ligands**, via **coordinate covalent bonds** (dative bonds).</p>
+        
+        <h3>Importance</h3>
+        <ul>
+            <li>**Biology:** $\mathbf{Hemoglobin}$ (an iron complex) and $\mathbf{Chlorophyll}$ (a magnesium complex).</li>
+            <li>**Industry:** Used as $\mathbf{catalysts}$ (e.g., Wilkinson's catalyst) and in $\mathbf{electroplating}$.</li>
+            <li>**Medicine:** $\mathbf{Cisplatin}$ ($\text{[PtCl}_2\text{(\text{NH}_3)}_2]$) is an important anti-cancer drug.</li>
+        </ul>
+    </div>
+
+    <div class="note-box">
+        <h2>2. Terminology</h2>
+        <table>
+            <thead>
+                <tr><th>Term</th><th>Definition</th><th>Example in $[\text{Co}(\text{NH}_3)_6]\text{Cl}_3$</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>**Central Atom/Ion**</td>
+                    <td>The metal atom/ion that <span class="highlight">accepts electron pairs</span> from the ligands (Lewis acid).</td>
+                    <td>$\mathbf{\text{Co}^{3+}}$</td>
+                </tr>
+                <tr>
+                    <td>**Ligand**</td>
+                    <td>The molecules/ions that <span class="highlight">donate electron pairs</span> to the central metal atom (Lewis base).</td>
+                    <td>$\mathbf{\text{NH}_3}$ (6 ammonia molecules)</td>
+                </tr>
+                <tr>
+                    <td>**Coordination Number (CN)**</td>
+                    <td>The number of **donor atoms** directly attached to the central metal ion.</td>
+                    <td>$\mathbf{6}$ (6 $\text{N}$ atoms from $\text{NH}_3$ ligands)</td>
+                </tr>
+                <tr>
+                    <td>**Coordination Sphere**</td>
+                    <td>The central metal ion and the ligands directly attached to it, enclosed in square brackets.</td>
+                    <td>$\mathbf{[\text{Co}(\text{NH}_3)_6]^{3+}}$</td>
+                </tr>
+                <tr>
+                    <td>**Counter Ion**</td>
+                    <td>The ion **outside** the coordination sphere that balances the complex charge.</td>
+                    <td>$\mathbf{\text{Cl}^-}$ (3 chloride ions)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Distinction: Double Salts vs. Coordination Compounds</h3>
+        <ul>
+            <li>**Double Salt** (e.g., Mohr's Salt): <span class="highlight">Dissociates completely</span> into simple ions in water. Gives chemical tests for all constituent ions ($\text{Fe}^{2+}, \text{SO}_4^{2-}$).</li>
+            <li>**Coordination Compound** (e.g., $\text{K}_4[\text{Fe}(\text{CN})_6]$): **Retains its identity** (complex ion does not dissociate). Does not give tests for ions inside the coordination sphere ($\text{Fe}^{2+}$ and $\text{CN}^-$).</li>
+        </ul>
+    </div>
+    
+    <div class="note-box">
+        <h2>3. Nomenclature (IUPAC Rules)</h2>
+        
+        <h3>Steps for Naming a Complex Compound</h3>
+        <ol>
+            <li>**Cation before Anion:** Name the cation first, followed by the anion.</li>
+            <li>**Naming the Complex Ion:**
+                <ul>
+                    <li>**Ligands first, then Metal:** Ligands are named in **alphabetical order** (ignoring numerical prefixes).</li>
+                    <li>**Ligand Names:** Anionic ligands end in $\mathbf{-o}$ ($\text{Cl}^- \to \text{chloro}$); Neutral ligands: $\text{H}_2\text{O} \to \mathbf{aqua}$, $\text{NH}_3 \to \mathbf{ammine}$, $\text{CO} \to \mathbf{carbonyl}$.</li>
+                    <li>**Numerical Prefixes:** $\mathbf{di-, tri-}$ for simple ligands. $\mathbf{bis-, tris-}$ for complex ligands ($\text{ethylenediamine, en}$).</li>
+                    <li>**Metal Name and Suffix:** If the complex is **Anionic**, use the suffix $\mathbf{-ate}$ ($\text{Fe} \to \text{Ferrate}$). If Cationic or Neutral, use the metal's English name.</li>
+                    <li>**Oxidation State:** Indicated by a **Roman numeral** in parentheses after the metal name.</li>
+                </ul>
+            </li>
+        </ol>
+        
+        <table>
+            <thead>
+                <tr><th>Formula</th><th>Complex Charge</th><th>IUPAC Name</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>$[\text{Co}(\text{NH}_3)_6]\text{Cl}_3$</td>
+                    <td>$+3$ (Cationic)</td>
+                    <td>$\mathbf{Hexaamminecobalt(III)}$ chloride</td>
+                    <td>$\text{NH}_3$ is ammine. $\text{Cl}^-$ is outside.</td>
+                </tr>
+                <tr>
+                    <td>$\text{K}_4[\text{Fe}(\text{CN})_6]$</td>
+                    <td>$-4$ (Anionic)</td>
+                    <td>Potassium $\mathbf{hexacyanoferrate(II)}$</td>
+                    <td>Metal name changes to ferrate.</td>
+                </tr>
+                <tr>
+                    <td>$[\text{Pt}(\text{en})_2\text{Cl}_2]\text{SO}_4$</td>
+                    <td>$+2$ (Cationic)</td>
+                    <td>$\mathbf{Dichlorobis(ethylenediamine)platinum(IV)}$ sulfate</td>
+                    <td>Use bis for $\text{en}$. $\text{Cl}$ is alphabetical before $\text{en}$.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note-box">
+        <h2>4. Werner’s Theory (Alfred Werner, 1893)</h2>
+        
+        <h3>Basic Postulates</h3>
+        <ol>
+            <li>**Dual Valency:** Metal atoms possess two types of valencies:
+                <ul>
+                    <li>**Primary Valency ($\mathbf{1^\circ}$):** Corresponds to the metal's **oxidation state**. It is **ionizable** and satisfied by negative ions ($\cdots$).</li>
+                    <li>**Secondary Valency ($\mathbf{2^\circ}$):** Corresponds to the metal's **coordination number**. It is **non-ionizable** (covalent-like) and satisfied by ligands ($\text{—}$).</li>
+                </ul>
+            </li>
+            <li>**Fixed Secondary Valency:** Every metal has a fixed $\text{CN}$ (secondary valency) that it tends to satisfy.</li>
+            <li>**Spatial Arrangement:** The secondary valencies are directed toward **fixed positions in space** (e.g., $\text{CN}=6$ is octahedral), determining the complex's geometry.</li>
+        </ol>
+
+        <h3>Experimental Verification (Silver Chloride Precipitation)</h3>
+        <p>Werner used $\text{AgNO}_3$ to test for the number of **ionizable $\text{Cl}^-$ ions** (those satisfying only $1^\circ$ valency) outside the coordination sphere.</p>
+        <table>
+            <thead>
+                <tr><th>Formula</th><th>Moles of $\text{AgCl}$ ppt</th><th>Complex Ion Structure</th><th>Conclusion</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>$\text{CoCl}_3 \cdot 6\text{NH}_3$</td>
+                    <td>$\mathbf{3}$</td>
+                    <td>$[\text{Co}(\text{NH}_3)_6]\text{Cl}_3$</td>
+                    <td>All 3 $\text{Cl}$ ions are outside (Primary only).</td>
+                </tr>
+                <tr>
+                    <td>$\text{CoCl}_3 \cdot 5\text{NH}_3$</td>
+                    <td>$\mathbf{2}$</td>
+                    <td>$[\text{Co}(\text{NH}_3)_5\text{Cl}]\text{Cl}_2$</td>
+                    <td>2 $\text{Cl}$ ions outside (Primary). 1 $\text{Cl}$ is inside (Primary and Secondary).</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Limitations</h3>
+        <ul>
+            <li>It does not explain the **magnetic properties** or **color** of the complexes.</li>
+            <li>It does not explain why **only certain elements** (transition metals) form coordination compounds.</li>
+            <li>It does not fully explain the **directional nature** of the bonds.</li>
+        </ul>
+    </div>
+
+    <div class="note-box">
+        <h2>5. Effective Atomic Number (EAN) Concept and 18-Electron Rule</h2>
+        
+        <h3>A. EAN Concept (Sidgwick)</h3>
+        <p>The EAN is the total number of electrons surrounding the central metal ion.</p>
+        <div class="math-block">
+            $$\mathbf{EAN = Z - \text{O.S.} + 2 \times \text{CN}}$$
+        </div>
+        <ul>
+            <li>**EAN Rule:** A complex is especially stable if its EAN equals the atomic number of the next noble gas ($\text{Kr}=36, \text{Xe}=54, \text{Rn}=86$).</li>
+            <li>**Example: $\text{K}_4[\text{Fe}(\text{CN})_6]$** ($\text{Fe}, Z=26, \text{O.S.}=+2, \text{CN}=6$):
+                $$\text{EAN} = 26 - 2 + (2 \times 6) = \mathbf{36}$$
+                (Obeys the EAN rule, highly stable).</li>
+        </ul>
+        
+        <h3>B. 18-Electron Rule (For Organometallics/Carbonyls)</h3>
+        <ul>
+            <li>**Statement:** Stable organometallic compounds are formed when the sum of the metal's valence electrons and the electrons donated by the ligands equals $\mathbf{18}$ (to fill $1s, 3p, 5d$ orbitals).</li>
+            <li>**Calculation:** $\mathbf{18} = (\text{Metal Valence Electrons}) + (\text{Ligand-donated electrons})$. (Using the Covalent Method).</li>
+            <li>**Example: $\text{[Ni}(\text{CO})_4]$** ($\text{Ni}$ Group 10): $10 + (4 \times 2) = \mathbf{18}$. (Stable).</li>
+            <li>**Limitation:** Fails for many $\text{d}^8$ square planar complexes (which are stable with $\mathbf{16}$ electrons), e.g., $\text{Cisplatin}$ ($\text{EAN}=84, 16 \text{e}^-$).</li>
+        </ul>
+    </div>
+    
+    <div class="note-box">
+        <h2>6. Stability of Complexes</h2>
+        
+        <h3>Types of Stability</h3>
+        <ol>
+            <li>**Thermodynamic Stability:** Refers to the tendency to **form** or **decompose** at equilibrium. Quantified by the **formation constant** ($K_f$ or $\beta_n$). **Larger $K_f \implies$ Higher stability.**</li>
+            <li>**Kinetic Stability (Inertness/Lability):** Refers to the **rate** of ligand substitution reactions.
+                <ul>
+                    <li>**Inert:** Reacts $\mathbf{slowly}$ (high activation energy). E.g., $[\text{Co}(\text{NH}_3)_6]^{3+}$.</li>
+                    <li>**Labile:** Reacts $\mathbf{rapidly}$. E.g., $[\text{Cu}(\text{H}_2\text{O})_4]^{2+}$.</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h3>Factors Affecting Stability</h3>
+        <ul>
+            <li>**Central Metal Ion:** Stability increases with **Charge density** (charge/radius ratio). $\mathbf{\text{Fe}^{3+} > \text{Fe}^{2+}}$.</li>
+            <li>**Ligand Basicity:** More basic ligands (stronger Lewis bases) generally form more stable complexes.</li>
+            <li>**$\pi$-Back Bonding:** $\pi$-acceptor ligands ($\text{CO}, \text{CN}^-$) form exceptionally stable complexes.</li>
+            <li>**Chelate Effect:** See next section.</li>
+        </ul>
+    </div>
+    
+    <div class="note-box">
+        <h2>7. Chelates and the Chelate Effect</h2>
+        
+        <h3>Definition and Examples</h3>
+        <p>A **chelate** (Greek: crab's claw) is a coordination compound where a single **polydentate ligand** is attached to the central metal atom by multiple bonds, forming a **ring-like structure**.</p>
+        <table>
+            <thead>
+                <tr><th>Ligand</th><th>Denticity</th><th>Donor Atoms</th><th>Complex Example</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>$\text{Ethylenediamine}$ ($\text{en}$)</td><td>Bidentate</td><td>$2\text{N}$</td><td>$[\text{Ni}(\text{en})_3]^{2+}$ (3 five-membered rings)</td></tr>
+                <tr><td>$\text{EDTA}^{4-}$</td><td>Hexadentate</td><td>$2\text{N}, 4\text{O}$</td><td>$[\text{Ca}(\text{EDTA})]^{2-}$ (6 rings)</td></tr>
+            </tbody>
+        </table>
+        
+        <h3>The Chelate Effect: Thermodynamic Origin</h3>
+        <p>The chelate effect is the enhanced stability of complexes formed by chelating ligands compared to monodentate ligands.</p>
+        <p>**Thermodynamic Basis:** It is primarily an **entropy-driven effect** ($\mathbf{\Delta S > 0}$).</p>
+        <div class="math-block">
+            $$\text{M}(\text{NH}_3)_4^{n+} + 2\text{en} \rightleftharpoons \text{M}(\text{en})_2^{n+} + 4\text{NH}_3$$
+        </div>
+        <p>This reaction converts **fewer species** on the left (1 complex, 2 en) into **more species** on the right (1 complex, 4 $\text{NH}_3$). The resulting increase in the number of particles (randomness) gives a large **favorable $\mathbf{\Delta S}$**, which makes $\mathbf{\Delta G}$ more negative ($\Delta G = \Delta H - T\Delta S$), leading to a larger $\mathbf{K_f}$ (stability).</p>
+    </div>
+
+    <div class="note-box">
+        <h2>8. Valence Bond Theory (VBT) and Geometry</h2>
+        
+        <h3>Basic Assumptions and Types</h3>
+        <ol>
+            <li>Coordinate bonds form via the overlap of **empty metal hybrid orbitals** and **filled ligand orbitals**.</li>
+            <li>The metal orbitals undergo $\mathbf{hybridization}$ to dictate the complex's geometry.</li>
+        </ol>
+        <ul>
+            <li>**Inner Orbital Complexes:** Use $(n-1)d$ orbitals ($\mathbf{d^2sp^3}$), often **low-spin**.</li>
+            <li>**Outer Orbital Complexes:** Use $nd$ orbitals ($\mathbf{sp^3d^2}$), often **high-spin**.</li>
+        </ul>
+        
+        <h3>Hybridization and Geometry Predictions</h3>
+        <table>
+            <thead>
+                <tr><th>CN</th><th>Hybridization</th><th>Geometry</th><th>d Orbitals Used</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>4</td>
+                    <td>$\mathbf{sp^3}$</td>
+                    <td>Tetrahedral</td>
+                    <td>None</td>
+                    <td>$[\text{Zn}(\text{NH}_3)_4]^{2+}$</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>$\mathbf{dsp^2}$</td>
+                    <td>Square Planar</td>
+                    <td>One inner $(n-1)d$</td>
+                    <td>$[\text{Ni}(\text{CN})_4]^{2-}$</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>$\mathbf{d^2sp^3}$</td>
+                    <td>Octahedral (Inner)</td>
+                    <td>Two inner $(n-1)d$</td>
+                    <td>$[\text{Fe}(\text{CN})_6]^{3-}$</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>$\mathbf{sp^3d^2}$</td>
+                    <td>Octahedral (Outer)</td>
+                    <td>Two outer $nd$</td>
+                    <td>$[\text{CoF}_6]^{3-}$</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Magnetic Behavior Predictions</h3>
+        <ul>
+            <li>**Strong Field Ligands:** Cause **forced pairing** of electrons in inner $d$-orbitals to make space for $d^2sp^3$ hybridization. Leads to diamagnetism or low paramagnetism.</li>
+            <li>**Weak Field Ligands:** No pairing; use outer $d$-orbitals ($sp^3d^2$). Leads to high paramagnetism.</li>
+        </ul>
+        
+        <p style="text-align: center; font-weight: bold; color: #8e24aa;">Geometries and Hybridization</p>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 180" width="450" height="180">
+          <style>.metal {fill: #8e24aa;} .ligand {fill: #d81b60;}.bond {stroke: #555; stroke-width: 1.5;}</style>
+          
+          <text x="75" y="10" text-anchor="middle" font-size="12" font-weight="bold">Tetrahedral (CN=4, sp³)</text>
+          <g transform="translate(75, 90)">
+            <circle class="metal" r="8"/>
+            <circle class="ligand" cx="0" cy="30" r="5"/><circle class="ligand" cx="26" cy="-15" r="5"/>
+            <circle class="ligand" cx="-26" cy="-15" r="5"/>
+            <line class="bond" x1="0" y1="0" x2="0" y2="30"/>
+            <line class="bond" x1="0" y1="0" x2="26" y2="-15"/>
+            <line class="bond" x1="0" y1="0" x2="-26" y2="-15"/>
+            <path class="bond" d="M 0 0 L -20 10" style="stroke-dasharray: 4 2;"/>
+            <circle class="ligand" cx="-20" cy="10" r="5" transform="scale(0.8)"/>
+          </g>
+        
+          <text x="225" y="10" text-anchor="middle" font-size="12" font-weight="bold">Square Planar (CN=4, dsp²)</text>
+          <g transform="translate(225, 90)">
+            <circle class="metal" r="8"/>
+            <circle class="ligand" cx="25" cy="0" r="5"/><circle class="ligand" cx="-25" cy="0" r="5"/>
+            <circle class="ligand" cx="0" cy="25" r="5"/><circle class="ligand" cx="0" cy="-25" r="5"/>
+            <line class="bond" x1="0" y1="0" x2="25" y2="0"/><line class="bond" x1="0" y1="0" x2="-25" y2="0"/>
+            <line class="bond" x1="0" y1="0" x2="0" y2="25"/><line class="bond" x1="0" y1="0" x2="0" y2="-25"/>
+          </g>
+        
+          <text x="375" y="10" text-anchor="middle" font-size="12" font-weight="bold">Octahedral (CN=6, d²sp³ / sp³d²)</text>
+          <g transform="translate(375, 90)">
+            <circle class="metal" r="8"/>
+            <circle class="ligand" cx="25" cy="0" r="5"/><circle class="ligand" cx="-25" cy="0" r="5"/>
+            <circle class="ligand" cx="0" cy="25" r="5"/><circle class="ligand" cx="0" cy="-25" r="5"/>
+            <line class="bond" x1="0" y1="0" x2="25" y2="0"/><line class="bond" x1="0" y1="0" x2="-25" y2="0"/>
+            <line class="bond" x1="0" y1="0" x2="0" y2="25"/><line class="bond" x1="0" y1="0" x2="0" y2="-25"/>
+            <path class="bond" d="M 0 0 L 10 10" style="stroke-linecap: round;"/> 
+            <path class="bond" d="M 0 0 L -10 -10" style="stroke-dasharray: 4 2; stroke-linecap: round;"/> 
+            <circle class="ligand" cx="10" cy="10" r="5" transform="scale(0.8)"/> 
+            <circle class="ligand" cx="-10" cy="-10" r="5" transform="scale(0.7)"/> 
+          </g>
+        </svg>
+
+        <h3>Limitations of VBT</h3>
+        <ul>
+            <li>It does not explain the **color** and $\mathbf{spectral \ properties}$ of complexes.</li>
+            <li>It does not explain the origin of $\mathbf{\text{ligand \ strength}}$ (why some cause pairing and others don't).</li>
+            <li>It does not provide a quantitative explanation for the **stability** of complexes.</li>
+        </ul>
+    </div>
+    
+    <div class="note-box">
+        <h2>9. Magnetic Properties of Coordination Compounds</h2>
+        
+        <h3>Magnetic Moment (Spin-Only Formula)</h3>
+        <p>Magnetic behavior is determined by the number of **unpaired electrons** ($n$).</p>
+        <div class="math-block">
+            $$\mathbf{\mu_s = \sqrt{n(n+2)} \text{ BM}}$$
+        </div>
+        <ul>
+            <li>**Diamagnetism:** All electrons $\mathbf{paired}$ ($n=0$). Example: $[\text{Co}(\text{NH}_3)_6]^{3+}$ ($d^6$ low-spin).</li>
+            <li>**Paramagnetism:** One or more $\mathbf{unpaired \ electrons}$ ($n \ge 1$). Example: $[\text{Fe}(\text{H}_2\text{O})_6]^{2+}$ ($d^6$ high-spin, $n=4$).</li>
+        </ul>
+    </div>
+
+    <div class="note-box">
+        <h2>10. Solved Examples (EAN, VBT, Nomenclature)</h2>
+        
+        <h4>Solved Problem 1: EAN Calculation (Cisplatin)</h4>
+        <p>Calculate EAN for $\mathbf{[\text{PtCl}_2(\text{NH}_3)_2]}$.</p>
+        <div class="example">
+            Metal: $\text{Pt}, Z=78$. $\text{O.S.}=+2$. $\text{CN}=4$.
+            $$\text{EAN} = 78 - 2 + (2 \times 4) = \mathbf{84}$$
+            Conclusion: Does **not** obey $\text{EAN}$ rule (Next noble gas $\text{Rn}=86$). It is a stable **16-electron** complex.
+        </div>
+        
+        <h4>Solved Problem 3: Nomenclature</h4>
+        <p>Write the IUPAC name for $\mathbf{\text{K}_3[\text{Cr}(\text{C}_2\text{O}_4)_3]}$.</p>
+        <div class="example">
+            Oxidation State: $3(+1) + x + 3(-2) = 0 \implies x = +3$. $\mathbf{\text{Cr}^{3+}}$.
+            Ligands: $\text{Oxalate} \to \text{oxalato}$. Use prefix $\mathbf{\text{tris}-}$.
+            Metal Name: Anionic complex $\to$ Chromate.
+            IUPAC Name: $\mathbf{\text{Potassium trioxalatochromate(III)}}$.
+        </div>
+        
+        <h4>Solved Problem 4: VBT Geometry and Magnetism Prediction</h4>
+        <p>Predict hybridization, geometry, and magnetic property of $\mathbf{[\text{NiCl}_4]^{2-}}$.</p>
+        <div class="example">
+            Metal Ion: $\text{Ni}^{2+}$ is $\mathbf{\text{d}^8}$. $\text{Cl}^-$ is a **weak-field ligand** (no pairing).
+            Electrons: $3d (\uparrow\downarrow \uparrow\downarrow \uparrow\downarrow \uparrow \uparrow)$. Two unpaired electrons.
+            Hybridization: Must use $4s$ and $4p$. $\mathbf{sp^3}$.
+            Geometry: $\mathbf{Tetrahedral}$.
+            Magnetic Property: $n=2$. $\mathbf{Paramagnetic}$ ($\mu \approx 2.83 \text{ BM}$).
+        </div>
+    </div>
+
+    <div class="note-box">
+        <h2>11. Exam-Style Questions</h2>
+        
+        <h3>Short Answer (Key Points)</h3>
+        <ul>
+            <li>**Double Salt vs. Coordination Compound:** Double salt gives tests for all constituent ions in solution. Coordination compound retains the complex ion and does not give tests for ions inside the sphere ($\text{Fe}^{2+}$ in $\text{K}_4[\text{Fe}(\text{CN})_6]$).</li>
+            <li>**IUPAC Names:**
+                <ul>
+                    <li>$[\text{Ag}(\text{NH}_3)_2]\text{Cl}$: Diamminesilver(I) chloride.</li>
+                    <li>$[\text{Zn}(\text{OH})_4]^{2-}$: Tetrahydroxozincate(II) ion.</li>
+                </ul>
+            </li>
+            <li>**Chelate Requirement:** Must be **polydentate** (bidentate or higher) to form a ring. Biological Example: **Hemoglobin** (iron-porphyrin chelate).</li>
+            <li>**Werner's Theory Limitations:** Does not explain **color** or **magnetic properties**. Does not explain why only **transition metals** form complexes.</li>
+        </ul>
+
+        <h3>Long Answer (Outlines)</h3>
+        <p><strong>Question: Discuss the chelate effect, explaining its thermodynamic origin.</strong></p>
+        <p>**Answer Outline:** Define chelate (polydentate ring-former). Explain Chelate Effect (enhanced stability). Thermodynamic origin: The substitution of monodentate ligands by polydentate ones leads to an **increase in the number of particles**, causing a large, favourable increase in **entropy** ($\mathbf{\Delta S > 0}$), thereby making $\mathbf{\Delta G}$ more negative and increasing stability ($K_f$).</p>
+    </div>
+    
+    <footer>
+        <p style="text-align: center; color: #777; margin-top: 30px;">Don't forget to take a break and recharge. You deserve it! ☕</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

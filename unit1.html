@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1: Transition Elements - Detailed Notes for Captain</title>
+    <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Aesthetic and Responsive Styling */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #fce4ec; /* Softest Pink */
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 10px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #e040fb; /* Purple accent */
+            border-bottom: 3px solid #ff4081; /* Pink line */
+            padding-bottom: 5px;
+            text-align: center;
+            font-size: 2.5em;
+        }
+        
+        h2 { 
+            color: #d81b60; /* Deep pink for section headings */
+            border-left: 5px solid #ffcdd2; /* Cute left border */
+            padding-left: 10px;
+            margin-top: 25px;
+            font-size: 1.4em;
+        }
+        
+        h3 {
+            color: #8e24aa; /* Medium purple for subheadings */
+            margin-top: 15px;
+            font-size: 1.1em;
+        }
+
+        /* Note Box Style */
+        .note-box { 
+            background-color: #ffffff; /* White background for better readability */
+            border: 1px solid #ffcdd2;
+            border-radius: 10px;
+            padding: 15px; 
+            margin-bottom: 15px; 
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Highlight Key Words (for all bolded text) */
+        .highlight { 
+            color: #ff4081; /* Bright pink highlight */
+            font-weight: 700;
+        }
+        
+        /* Example/Equation Block Styling */
+        .example, .math-block {
+            background-color: #fff8e1; /* Soft yellow for examples */
+            border-left: 4px solid #ffb74d;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .math-block {
+            font-family: monospace;
+            overflow-x: auto;
+        }
+
+        /* Table Styling for mobile */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            overflow-x: auto; 
+            display: block;
+        }
+        th, td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid #ffcdd2;
+            font-size: 0.9em;
+        }
+        th {
+            background-color: #f8bbd0;
+            color: #4a148c;
+            font-weight: 600;
+        }
+        
+        /* Link Style */
+        .back-link {
+            display: block;
+            margin-bottom: 20px;
+            color: #d81b60;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Custom style for SVG diagrams (to ensure they scale well) */
+        svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 10px auto;
+        }
+
+        /* LaTeX/Math styling for consistency */
+        .math-expr {
+            font-weight: bold;
+            color: #8e24aa;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Unit List</a>
+        
+        <header>
+            <h1>⚛️ Unit 1: Chemistry of Transition Elements </h1>
+        </header>
+
+        <div class="note-box">
+            <h2>Unit Introduction</h2>
+            <p>Transition elements are a fascinating class of metals found in the <span class="highlight">d-block</span> of the periodic table (Groups 3–12). Their characteristic properties arise primarily from the presence of <span class="highlight">partially filled d-orbitals</span> in their elemental or ionic states.</p>
+
+            <h2>1. Introduction & Definition of Transition Elements</h2>
+            <p>Transition elements are defined by IUPAC as those elements whose atoms have an <span class="highlight">incomplete d-subshell</span>, or which can form ions with an incomplete d-subshell.</p>
+            <ul>
+                <li><strong>Key Distinction:</strong> Group 12 ($\text{Zn}, \text{Cd}, \text{Hg}$) are often <span class="highlight">not considered true transition elements</span> because their common $\text{M}^{2+}$ ion has a stable $d^{10}$ configuration (no partially filled $d$-shell).</li>
+            </ul>
+
+            <h3>Transition Series Members</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Series</th>
+                        <th>d-Shell Filling</th>
+                        <th>Elements</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>First (3d)</strong></td>
+                        <td>$3d$</td>
+                        <td>$\text{Sc} (21) \text{ to } \text{Zn} (30)$</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Second (4d)</strong></td>
+                        <td>$4d$</td>
+                        <td>$\text{Y} (39) \text{ to } \text{Cd} (48)$</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Third (5d)</strong></td>
+                        <td>$5d$</td>
+                        <td>$\text{La} (57) \text{ and } \text{Hf} (72) \text{ to } \text{Hg} (80)$</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Lanthanide Complication:</strong> The filling of the $\mathbf{4f}$ subshell occurs *after* $\text{La}$ and *before* $\text{Hf}$.</p>
+        </div>
+        
+        <div class="note-box">
+            <h2>2. Electronic Configuration</h2>
+            <p>General Configuration: <span class="math-expr">[Noble Gas] (n-1)d^{1-10}ns^{1-2}</span>. Electrons are lost first from the $ns$ orbital upon ionization.</p>
+
+            <h3>General Pattern and Exceptions</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Expected Config</th>
+                        <th>Observed Config</th>
+                        <th>Reason for Exception</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>$\text{Cr}$</td>
+                        <td>$3d^44s^2$</td>
+                        <td><span class="highlight">$3d^54s^1$</span></td>
+                        <td>Enhanced stability of the <span class="highlight">half-filled ($d^5$)</span> subshell.</td>
+                    </tr>
+                    <tr>
+                        <td>$\text{Cu}$</td>
+                        <td>$3d^94s^2$</td>
+                        <td><span class="highlight">$3d^{10}4s^1$</span></td>
+                        <td>Enhanced stability of the <span class="highlight">completely-filled ($d^{10}$)</span> subshell.</td>
+                    </tr>
+                    <tr>
+                        <td>$\text{Au}$</td>
+                        <td>$5d^96s^2$</td>
+                        <td><span class="highlight">$5d^{10}6s^1$</span></td>
+                        <td>Full-filled stability + <span class="highlight">Relativistic Effects</span>.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Reasons for Stability of Exceptions</h3>
+            <ul>
+                <li><strong>Exchange Energy:</strong> Half-filled/fully-filled subshells maximize the number of electron exchanges, leading to <span class="highlight">maximum exchange energy</span> and stability.</li>
+                <li><strong>Symmetry:</strong> Symmetrical electron distribution offers higher stability.</li>
+                <li><strong>Relativistic Effects (5d):</strong> High electron velocities in heavy atoms influence orbital energies, favoring the $d^{10}s^1$ configuration for $\text{Au}$.</li>
+            </ul>
+        </div>
+        
+        <div class="note-box">
+            <h2>3. Atomic & Ionic Radii</h2>
+            
+            <h3>Trends Across a Series</h3>
+            <ul>
+                <li><strong>Initial Decrease:</strong> Due to increasing $Z_{eff}$ (poor $d$-electron shielding).</li>
+                <li><strong>Near-Constant Middle:</strong> $d$-electron repulsion balances $Z_{eff}$.</li>
+                <li><strong>Slight Increase at the End:</strong> Dominated by repulsion in the full $d^{10}$ subshell ($\text{Cu}, \text{Zn}$).</li>
+            </ul>
+
+            <h3>Lanthanide Contraction 💥</h3>
+            <p>The atomic and ionic radii of the $4d$ and $5d$ elements are <span class="highlight">remarkably similar</span> ($5d \approx 4d$).</p>
+            <ul>
+                <li><strong>Cause:</strong> The filling of $4f$ orbitals (in the Lanthanides) provides <span class="highlight">very poor shielding</span>, causing a cumulative shrinking of size by the time $\text{Hf}$ is reached.</li>
+                <li><strong>Consequence:</strong> $\text{Zr}$ and $\text{Hf}$ have nearly identical size and chemical properties.</li>
+            </ul>
+
+            <h3>Ionic Radii</h3>
+            <p>Ionic radius <span class="highlight">decreases</span> as oxidation state increases (e.g., $\text{Fe}^{2+}$ is larger than $\text{Fe}^{3+}$).</p>
+            <p>Ionic radius <span class="highlight">increases</span> with increased coordination number ($\text{CN}$).</p>
+
+            <h3>Comparative Table: Atomic Radii</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Group</th>
+                        <th>3$d$</th>
+                        <th>Radius (pm)</th>
+                        <th>4$d$</th>
+                        <th>Radius (pm)</th>
+                        <th>5$d$</th>
+                        <th>Radius (pm)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>4</strong></td>
+                        <td>$\text{Ti}$</td>
+                        <td>147</td>
+                        <td>$\text{Zr}$</td>
+                        <td>160</td>
+                        <td>$\text{Hf}$</td>
+                        <td><span class="highlight">159</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>11</strong></td>
+                        <td>$\text{Cu}$</td>
+                        <td>128</td>
+                        <td>$\text{Ag}$</td>
+                        <td>144</td>
+                        <td>$\text{Au}$</td>
+                        <td><span class="highlight">144</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note-box">
+            <h2>4. Oxidation States & 5. Ionization Energy</h2>
+            
+            <h3>Variable Oxidation States</h3>
+            <p>Due to the <span class="highlight">small energy difference</span> between $(n-1)d$ and $ns$ orbitals.</p>
+            <ul>
+                <li>$3d$ Series: Max $\mathbf{+7}$ ($\text{Mn}$). $\mathbf{+2}$ and $\mathbf{+3}$ are most stable.</li>
+                <li>$4d/5d$ Series: Show <span class="highlight">greater tendency</span> for **higher oxidation states** (up to $\mathbf{+8}$ for $\text{Ru}, \text{Os}$).</li>
+            </ul>
+            
+            <h3>Stabilization</h3>
+            <ul>
+                <li><strong>High OS:</strong> Stabilized by $\text{O}$ and $\text{F}$. Example: $\mathbf{Mn}^{+7}$ in $\text{MnO}_4^-$.</li>
+                <li><strong>Low OS:</strong> Stabilized by $\pi$-acceptor ligands like $\text{CO}$. Example: $\mathbf{Ni}^0$ in $\text{Ni}(\text{CO})_4$.</li>
+            </ul>
+
+            <h3>Ionization Energy (IE)</h3>
+            <ul>
+                <li>General Trend: $\text{IE}$ **increases** across a series.</li>
+                <li>$5d$ vs $4d$: $\text{IE}$ of $5d$ elements is the <span class="highlight">highest</span> (consequence of Lanthanide Contraction).</li>
+                <li>Irregularities: Occur near $d^5$ ($\text{Cr}$) and $d^{10}$ ($\text{Cu}$) due to stability.</li>
+            </ul>
+        </div>
+        
+        <div class="note-box">
+            <h2>6. Melting & Boiling Points</h2>
+            <p>Transition metals have <span class="highlight">high MP/BP</span> due to strong **metallic bonding** involving both $s$-electrons and **unpaired $(n-1)d$ electrons**.</p>
+            <ul>
+                <li>Trend: Rises to maximum near $d^5$ ($\text{Cr}, \text{Mo}, \text{W}$). $\mathbf{W}$ has the highest MP ($\approx 3422^\circ \text{C}$).</li>
+                <li>Anomalies: $\text{Group 12 } (\text{Zn}, \text{Cd}, \text{Hg})$ have low MP/BP because they have <span class="highlight">no unpaired $d$-electrons</span>. $\mathbf{Hg}$ is liquid at room temperature.</li>
+            </ul>
+        </div>
+
+        <div class="note-box">
+            <h2>7. Complex Compound Formation </h2>
+            <p>High tendency due to <span class="highlight">small size, high charge density, and vacant $d$-orbitals</span>.</p>
+            
+            <h3>Coordination Number and Geometry</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>CN</th>
+                        <th>Geometry</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>$\mathbf{4}$</td>
+                        <td>Tetrahedral or Square Planar</td>
+                        <td>$[\text{Ni}(\text{CO})_4]$, $[\text{PtCl}_4]^{2-}$</td>
+                    </tr>
+                    <tr>
+                        <td>$\mathbf{6}$</td>
+                        <td>Octahedral</td>
+                        <td>$[\text{Co}(\text{NH}_3)_6]^{3+}$</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Chelate Effect:</strong> Complexes with multidentate ligands (chelates) are significantly <span class="highlight">more stable</span> due to a favorable **increase in entropy** ($\Delta S$).</p>
+
+            <h3>Overall Stability Constant ($\beta_n$)</h3>
+            <div class="math-block">
+                $$\beta_n = K_1 \times K_2 \times \ldots \times K_n = \frac{[\text{ML}_n]}{[\text{M}][\text{L}]^n}$$
+            </div>
+        </div>
+
+        <div class="note-box">
+            <h2>8. Colour 🌈</h2>
+            <p>Most transition metal compounds are <span class="highlight">coloured</span> (requires $d^1$ to $d^9$).</p>
+            
+            <h3>1. d–d Transitions</h3>
+            <ul>
+                <li>Mechanism: Ion absorbs light to promote an electron from a lower $d$-orbital to a higher $d$-orbital. The <span class="highlight">observed colour</span> is the **complementary colour** of the light absorbed.</li>
+                <li>Example: $[\text{Ti}(\text{H}_2\text{O})_6]^{3+}$ ($d^1$) is **purple**.</li>
+            </ul>
+            
+            <h3>2. Charge-Transfer Bands (CT)</h3>
+            <ul>
+                <li>Mechanism: Electron transfer between metal and ligand (e.g., LMCT: Ligand $\to$ Metal). Occurs in high OS metals.</li>
+                <li>Example: $\text{MnO}_4^-$ ($\mathbf{Mn}^{+7}, d^0$) is intensely **purple** due to LMCT.</li>
+            </ul>
+
+            <h3>Spectrochemical Series (Ligand Field Strength)</h3>
+            <p>Weak Field Ligands $\to$ Strong Field Ligands (increasing $\Delta_o$):</p>
+            <p><span class="highlight">$\text{I}^- < \ldots < \text{H}_2\text{O} < \ldots < \text{CN}^- < \text{CO}$</span></p>
+        </div>
+
+        <div class="note-box">
+            <h2>9. Catalytic Properties & 10. Magnetic Properties</h2>
+            
+            <h3>Catalysis</h3>
+            <p>Used as catalysts due to: <span class="highlight">variable oxidation states</span>, ability to form <span class="highlight">unstable intermediates</span>, and suitable surface area.</p>
+            <ul>
+                <li>Heterogeneous Example: **Iron** ($\text{Fe}$) in the **Haber process** ($\text{N}_2 + 3\text{H}_2 \to 2\text{NH}_3$).</li>
+                <li>Homogeneous Example: $\text{V}_2\text{O}_5$ in the **Contact process**.</li>
+            </ul>
+
+            <h3>Magnetic Properties</h3>
+            <ul>
+                <li>**Paramagnetism:** <span class="highlight">Unpaired electrons</span> (attracted to field).</li>
+                <li>**Diamagnetism:** All paired electrons (repelled). Example: $\text{Zn}^{2+}$ ($d^{10}$).</li>
+            </ul>
+            
+            <p><strong>Spin-Only Formula:</strong></p>
+            <div class="math-block">
+                $$\mu_s = \sqrt{n(n+2)} \text{ BM}$$
+                (where $n$ is the number of unpaired electrons)
+            </div>
+            
+            <p><strong>High-Spin vs Low-Spin:</strong> Determined by whether $\Delta_o$ is smaller or larger than the pairing energy ($P$).</p>
+        </div>
+
+        <div class="note-box">
+            <h2>11. Crystal Field Theory (CFT) Essentials</h2>
+            <p>Treats metal-ligand bond as purely <span class="highlight">electrostatic</span>. Explains the splitting of $d$-orbitals ($\Delta$).</p>
+            
+            <h3>Octahedral Splitting ($\Delta_o$)</h3>
+            <ul>
+                <li>Splitting: $\mathbf{e_g}$ (higher energy, along axes) and $\mathbf{t_{2g}}$ (lower energy, between axes).</li>
+                <li>CFSE: $\text{CFSE} = [-0.4 n(t_{2g}) + 0.6 n(e_g)] \Delta_o + \text{P'}$</li>
+            </ul>
+            
+            <h3>Tetrahedral Splitting ($\Delta_t$)</h3>
+            <ul>
+                <li>Splitting is <span class="highlight">inverse</span> of octahedral and much smaller: $\mathbf{\Delta_t \approx (4/9) \Delta_o}$. All tetrahedral complexes are high-spin.</li>
+            </ul>
+        </div>
+        
+        <div class="note-box">
+            <h2>12. Comparative Treatment (3d vs 4d vs 5d)</h2>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>3$d \to 4d \to 5d$ Trend</th>
+                        <th>Key Reason/Observation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Atomic/Ionic Radii</strong></td>
+                        <td>$3d < 4d \approx 5d$</td>
+                        <td><span class="highlight">Lanthanide Contraction</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Oxidation States</strong></td>
+                        <td>Stability of high O.S. increases ($3d < 4d < 5d$).</td>
+                        <td>$5d$ favors $\mathbf{+8}$ (e.g., $\text{OsO}_4$).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ionization Energy (IE)</strong></td>
+                        <td>Increases ($3d < 4d < 5d$).</td>
+                        <td>$5d$ has the <span class="highlight">highest IE</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Magnetic Behavior</strong></td>
+                        <td>$\mathbf{d^8}$ geometry is often Square Planar.</td>
+                        <td>$4d/5d$ mostly <span class="highlight">low-spin</span> ($\Delta_o$ is larger).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Colour</strong></td>
+                        <td>$4d/5d$ often dominated by intense <span class="highlight">LMCT</span>.</td>
+                        <td>$3d$ primarily $d-d$.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="note-box">
+            <h2>13. Worked Numerical Problems</h2>
+            
+            <h3>Problem 1: CFSE Calculation (d$^7$ high-spin)</h3>
+            <p>Configuration: $\mathbf{t_{2g}^5 e_g^2}$</p>
+            <p>CFSE $\mathbf{= -0.8 \Delta_o + 1P}$</p>
+
+            <h3>Problem 2: Magnetic Moment (Co$^{3+}$)</h3>
+            <p>Question: $\text{Co}^{3+}$ ($\mathbf{d^6}$) has $\mu_s = 0.0 \text{ BM}$. Determine $n$ and spin state.</p>
+            <p>1. $n=0$: Since $\mu_s = 0.0$, the number of unpaired electrons is $\mathbf{0}$.</p>
+            <p>2. Spin State: A $d^6$ ion can only have $n=0$ if it is <span class="highlight">Low-Spin</span> ($\mathbf{t_{2g}^6 e_g^0}$).</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p style="text-align: center; color: #777;">You are going to smash this exam, Captain! ❤️</p>
+    </footer>
+
+</body>
+</html>

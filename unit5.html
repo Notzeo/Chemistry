@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 5: Thermodynamics II – Comprehensive Notes (Advanced)</title>
+    <script>
+        // MathJax configuration for LaTeX rendering
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- General Styling (Matching Theme: Soft Pink/Purple/Magenta) --- */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #fce4ec; /* Softest Pink */
+            color: #333;
+            line-height: 1.6;
+            min-height: 10vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #e040fb; /* Purple accent */
+            border-bottom: 3px solid #ff4081; /* Pink line */
+            padding-bottom: 5px;
+            text-align: center;
+            font-size: 2.8em;
+            margin-bottom: 5px;
+        }
+        
+        h2 { 
+            color: #d81b60; /* Deep pink for section headings */
+            border-left: 5px solid #ffcdd2; /* Cute left border */
+            padding-left: 10px;
+            margin-top: 30px;
+            font-size: 1.6em;
+            font-weight: 700;
+        }
+        
+        h3 {
+            color: #8e24aa; /* Medium purple for subheadings */
+            margin-top: 20px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+        
+        h4 {
+            color: #5d2b85;
+            margin-top: 15px;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        /* Note Box Style */
+        .note-box { 
+            background-color: #ffffff; /* White background for better readability */
+            border: 1px solid #ffcdd2;
+            border-radius: 10px;
+            padding: 20px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Highlight Key Words (for all bolded text) */
+        .highlight { 
+            color: #ff4081; /* Bright pink highlight */
+            font-weight: 700;
+        }
+        
+        /* Example/Equation Block Styling */
+        .example, .math-block, .reaction-block {
+            background-color: #fff8e1; /* Soft yellow for examples */
+            border-left: 4px solid #ffb74d;
+            padding: 12px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Quicksand', sans-serif; /* Use main font for text, monospace for math blocks */
+            font-size: 0.9em;
+            white-space: pre-wrap; 
+            line-height: 1.5; 
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+        th, td {
+            padding: 10px 8px;
+            text-align: left;
+            border: 1px solid #f8bbd0;
+        }
+        th {
+            background-color: #f8bbd0;
+            color: #4a148c;
+            font-weight: 700;
+        }
+        tr:nth-child(even) {
+            background-color: #fce4ec;
+        }
+        
+        .question {
+            color: #d81b60;
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>⚛️ Unit 5: Thermodynamics II</h1>
+        
+    </header>
+
+    <div class="note-box">
+        <h2>1. The Second Law of Thermodynamics</h2>
+        
+        <h3>1.1 Need for the Second Law: Limitations of the First Law</h3>
+        <p>The First Law of Thermodynamics $(\Delta U = q + w)$ is based on the conservation of energy. It fails to explain two critical aspects:</p>
+        <ul>
+            <li><span class="highlight">**Directionality:**</span> It doesn't predict the direction in which a process will occur **spontaneously**.</li>
+            <li><span class="highlight">**Feasibility/Spontaneity:**</span> It allows for $100\%$ conversion of heat into work in a cyclic manner, which is not observed in reality.</li>
+        </ul>
+        <p>The Second Law introduces the property **Entropy ($\text{S}$) ** to address spontaneity and direction.</p>
+
+        <h3>1.2 Different Statements of the Second Law</h3>
+        
+        <h4>A. Kelvin–Planck Statement</h4>
+        <p>Statement: "It is impossible to construct a device which operates in a cycle and produces no effect other than the transfer of heat from a single reservoir and the performance of an equivalent amount of work."</p>
+        <p>Physical Meaning: It is impossible to achieve $\mathbf{100\% \text{ efficiency}}$ in a heat engine.</p>
+        
+        <h4>B. Clausius Statement</h4>
+        <p>Statement: "It is impossible to construct a device that operates in a cycle and produces no effect other than the transfer of heat from a cooler body to a hotter body."</p>
+        <p>Physical Meaning: Heat cannot <span class="highlight">**spontaneously**</span> flow from $\mathbf{\text{lower \ temperature} \ (T_2)}$ to $\mathbf{\text{higher \ temperature} \ (T_1)}$.</p>
+        
+        <h4>C. Equivalence of the Two Statements</h4>
+        <p>Violation of one implies the violation of the other. Kelvin–Planck relates to <span class="highlight">**heat engines**</span>, and Clausius relates to <span class="highlight">**refrigerators**</span>.</p>
+    </div>
+
+    <div class="note-box">
+        <h2>2. Carnot Cycle and Its Efficiency</h2>
+        
+        <h3>2.1 Construction and Working of Carnot Engine</h3>
+        <p>The Carnot cycle is a hypothetical, reversible cycle between $T_1$ (hot) and $T_2$ (cold), providing the theoretical maximum efficiency.</p>
+        <table>
+            <thead>
+                <tr><th>Step</th><th>Process Type</th><th>Conditions</th><th>Work/Heat Exchange</th><th>Change in $\Delta S$</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>$A \rightarrow B$</td><td>Isothermal Expansion</td><td>$T = T_1$ (Constant)</td><td>Heat $q_1$ absorbed; Work $w_1$ done by gas.</td><td>$\Delta S = q_1/T_1$</td></tr>
+                <tr><td>$B \rightarrow C$</td><td>Adiabatic Expansion</td><td>$q = 0$</td><td>Work $w_2$ done by gas. $T_1 \rightarrow T_2$</td><td>$\Delta S = 0$</td></tr>
+                <tr><td>$C \rightarrow D$</td><td>Isothermal Compression</td><td>$T = T_2$ (Constant)</td><td>Heat $q_2$ rejected; Work $w_3$ done on gas.</td><td>$\Delta S = -q_2/T_2$</td></tr>
+                <tr><td>$D \rightarrow A$</td><td>Adiabatic Compression</td><td>$q = 0$</td><td>Work $w_4$ done on gas. $T_2 \rightarrow T_1$</td><td>$\Delta S = 0$</td></tr>
+            </tbody>
+        </table>
+        
+        <h3>2.2 Derivation of Efficiency ($\eta$)</h3>
+        <p>Efficiency is defined as $\eta = \frac{|\text{Net Work Done}|}{|\text{Heat Absorbed}|} = 1 - \frac{|q_2|}{|q_1|}$.</p>
+        <p>Using the condition derived from adiabatic steps $(\frac{V_B}{V_A} = \frac{V_C}{V_D})$ and the heat exchanged during isothermal steps, we get the relationship $\frac{|q_2|}{|q_1|} = \frac{T_2}{T_1}$.</p>
+        <div class="math-block">
+            $$\mathbf{\eta = 1 - \frac{T_2}{T_1} = \frac{T_1 - T_2}{T_1}}$$
+        </div>
+        <p>The efficiency depends only on the <span class="highlight">**absolute temperatures**</span> of the reservoirs.</p>
+        
+        <h3>2.3 Carnot Theorem</h3>
+        <p>No engine operating between two given temperatures can be more efficient than a reversible engine (Carnot engine) operating between the same two temperatures.</p>
+        <div class="example">
+            <span class="question">Solved Example: Carnot Efficiency</span>
+            <p>Problem: Engine operates between $600 \text{ K}$ ($T_1$) and $300 \text{ K}$ ($T_2$).</p>
+            $$\eta = 1 - \frac{300 \text{ K}}{600 \text{ K}} = 1 - 0.5 = 0.5$$
+            <p>Maximum efficiency is $\mathbf{50\%}$.</p>
+        </div>
+    </div>
+    
+    <div class="note-box">
+        <h2>3. Thermodynamic Scale of Temperature</h2>
+        <p>This scale, proposed by Kelvin, is based purely on the energy transfers in a Carnot cycle, making it $\mathbf{\text{independent \ of \ substance}}$.</p>
+        <div class="math-block">
+            $$\frac{T_{\text{hot}}}{T_{\text{cold}}} = \frac{|q_{\text{hot}}|}{|q_{\text{cold}}|}$$
+        </div>
+        <p>The scale is defined by assigning $273.16 \text{ K}$ to the $\mathbf{\text{triple \ point \ of \ water}}$. It is numerically equivalent to the ideal gas Kelvin scale.</p>
+    </div>
+
+    <div class="note-box">
+        <h2>4. Concept of Entropy ($\text{S}$)</h2>
+        
+        <h3>4.1 Definition and Physical Meaning</h3>
+        <ul>
+            <li>**Mathematical Definition (Clausius):** $\text{dS} = \frac{\text{dq}_{\text{rev}}}{T}$</li>
+            <li>**Physical Meaning (Boltzmann):** Entropy is a measure of the $\mathbf{\text{disorder}}$ or the $\mathbf{\text{number \ of \ microstates} \ (W)}$ available: $\mathbf{S = k \ln W}$.</li>
+        </ul>
+        
+        <h3>4.2 Entropy Change as a Function of Variables (Ideal Gas)</h3>
+        
+        <h4>(a) $\text{S}$ as a Function of $\text{V}$ and $\text{T}$:</h4>
+        <p>Starting from $\text{TdS} = \text{dU} + \text{P}\text{dV}$ and substituting $\text{dU} = \text{C}_{\text{V}}\text{dT}$ and $\text{P} = \text{RT}/\text{V}$:</p>
+        <div class="math-block">
+            $$\mathbf{\Delta S = C_{\text{V}} \ln\left(\frac{T_2}{T_1}\right) + R \ln\left(\frac{V_2}{V_1}\right)}$$
+        </div>
+        
+        <h4>(b) $\text{S}$ as a Function of $\text{P}$ and $\text{T}$:</h4>
+        <p>Starting from $\text{TdS} = \text{dH} - \text{V}\text{dP}$ and substituting $\text{dH} = \text{C}_{\text{P}}\text{dT}$ and $\text{V} = \text{RT}/\text{P}$:</p>
+        <div class="math-block">
+            $$\mathbf{\Delta S = C_{\text{P}} \ln\left(\frac{T_2}{T_1}\right) - R \ln\left(\frac{P_2}{P_1}\right)}$$
+        </div>
+    </div>
+    
+    <div class="note-box">
+        <h2>5. Entropy Change in Processes</h2>
+        
+        <h3>5.1 Reversible vs. Irreversible Processes</h3>
+        <ul>
+            <li>**Reversible Process:** $\Delta S_{\text{total}} = \Delta S_{\text{sys}} + \Delta S_{\text{surr}} = \mathbf{0}$.</li>
+            <li>**Irreversible Process (Spontaneous):** $\Delta S_{\text{total}} = \Delta S_{\text{sys}} + \Delta S_{\text{surr}} > \mathbf{0}$.</li>
+        </ul>
+        <div class="example">
+            <span class="question">Example: Irreversible Free Expansion</span>
+            <p>For free expansion into a vacuum ($\text{w}=0, \text{q}=0$), $\Delta S_{\text{surr}} = 0$. Since $\Delta S_{\text{sys}}$ (state function) is positive, $\Delta S_{\text{total}} > 0$.</p>
+        </div>
+        
+        <h3>5.2 Entropy Change During Phase Transitions</h3>
+        <p>At the characteristic transition temperature ($T_{\text{tr}}$):</p>
+        <div class="math-block">
+            $$\mathbf{\Delta S_{\text{tr}} = \frac{\Delta H_{\text{tr}}}{T_{\text{tr}}}}$$
+        </div>
+        <p>$\mathbf{\text{Trouton's \ Rule}}$ states that $\Delta S_{\text{vap}}$ is approximately $85 \pm 5 \text{ J K}^{-1} \text{mol}^{-1}$ for non-polar liquids.</p>
+        
+        <h3>5.3 Entropy Change in Mixing of Ideal Gases</h3>
+        <p>The mixing of ideal gases is spontaneous ($\Delta S_{\text{mix}} > 0$). For $\text{n}_i$ moles and mole fraction $\text{x}_i$:</p>
+        <div class="math-block">
+            $$\mathbf{\Delta S_{\text{mixing}} = - R \sum_i n_i \ln(x_i)}$$
+        </div>
+    </div>
+
+    <div class="note-box">
+        <h2>6. Clausius Inequality and Spontaneity</h2>
+        
+        <h3>6.1 Statement and Mathematical Expression</h3>
+        <p>The Clausius inequality is a restatement of the Second Law:</p>
+        <div class="math-block">
+            $$\mathbf{\oint \frac{\text{dQ}}{T} \le 0}$$
+        </div>
+        
+        <h3>6.2 Physical Interpretation and Significance</h3>
+        <ul>
+            <li>**Reversible Cycle:** $\oint \frac{\text{dQ}_{\text{rev}}}{T} = 0$.</li>
+            <li>**Irreversible Cycle:** $\oint \frac{\text{dQ}_{\text{irr}}}{T} < 0$.</li>
+        </ul>
+        <p>For an isolated system ($\text{dQ}=0$), this leads to the criterion: $\mathbf{\text{d}S \ge 0}$.</p>
+        <p>The spontaneity is determined by the $\mathbf{\text{total \ entropy \ change}}$ of the universe: $\Delta S_{\text{total}} = \Delta S_{\text{system}} + \Delta S_{\text{surroundings}}$.</p>
+        <table>
+            <thead>
+                <tr><th>Condition</th><th>Process Type</th><th>Criteria</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Spontaneous</td><td>Irreversible</td><td>$\mathbf{\Delta S_{\text{total}} > 0}$</td></tr>
+                <tr><td>Equilibrium</td><td>Reversible</td><td>$\mathbf{\Delta S_{\text{total}} = 0}$</td></tr>
+                <tr><td>Impossible</td><td>Non-spontaneous</td><td>$\Delta S_{\text{total}} < 0$</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note-box">
+        <h2>7. Gibbs and Helmholtz Free Energies ($\text{G}$ and $\text{A}$)</h2>
+        <p>These functions allow spontaneity prediction based solely on $\mathbf{\text{system's \ properties}}$.</p>
+
+        <h3>7.1 Definitions and Physical Meaning</h3>
+        <ul>
+            <li>**Helmholtz ($\text{A}$):** $\mathbf{A = U - TS}$. Predicts spontaneity at constant $\mathbf{T}$ and $\mathbf{V}$. $\Delta A$ is the maximum total work.</li>
+            <li>**Gibbs ($\text{G}$):** $\mathbf{G = H - TS}$. Predicts spontaneity at constant $\mathbf{T}$ and $\mathbf{P}$. $\Delta G$ is the maximum non-expansion work.</li>
+        </ul>
+
+        <h3>7.2 Differential Forms and Natural Variables</h3>
+        <table>
+            <thead>
+                <tr><th>Function</th><th>Differential Form</th><th>Natural Variables</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Helmholtz ($\text{A}$)</td><td>$\mathbf{\text{d}A = -\text{P}\text{d}\text{V} - \text{S}\text{d}\text{T}}$</td><td>$\text{V}$ and $\text{T}$</td></tr>
+                <tr><td>Gibbs ($\text{G}$)</td><td>$\mathbf{\text{d}G = \text{V}\text{d}\text{P} - \text{S}\text{d}\text{T}}$</td><td>$\text{P}$ and $\text{T}$</td></tr>
+            </tbody>
+        </table>
+        
+        <h3>7.3 Criteria for Spontaneity</h3>
+        <table>
+            <thead>
+                <tr><th>Condition</th><th>Constant T, P</th><th>Constant T, V</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Spontaneous</td><td>$\mathbf{\Delta G < 0}$</td><td>$\mathbf{\Delta A < 0}$</td></tr>
+                <tr><td>Equilibrium</td><td>$\mathbf{\Delta G = 0}$</td><td>$\mathbf{\Delta A = 0}$</td></tr>
+                <tr><td>Impossible</td><td>$\Delta G > 0$</td><td>$\Delta A > 0$</td></tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="note-box">
+        <h2>8. Relation between $\Delta \text{G}^\circ$ and Equilibrium Constant ($\text{K}$)</h2>
+        <p>At equilibrium, $\Delta G = 0$ and $\text{Q} = \text{K}$. The general relationship $\Delta G = \Delta G^\circ + \text{RT} \ln(Q)$ simplifies to:</p>
+        <div class="math-block">
+            $$\mathbf{\Delta G^\circ = - \text{RT} \ln(K)}$$
+        </div>
+        <p>A highly negative $\Delta G^\circ$ means a large $\text{K}$, favoring products.</p>
+    </div>
+
+    <div class="note-box">
+        <h2>9. Gibbs–Helmholtz Equation</h2>
+        
+        <h3>9.1 Derivation and Equation</h3>
+        <p>The equation relates the temperature dependence of $\text{G}$ to the $\text{H}$ of the system. Starting from $G = H - TS$ and substituting $\text{S} = -(\partial G / \partial T)_P$ into the differential $\frac{\partial(G/T)}{\partial T}$, we get the conventional form:</p>
+        <div class="math-block">
+            $$\mathbf{\left(\frac{\partial(\Delta G/T)}{\partial T}\right)_P = - \frac{\Delta H}{T^2}}$$
+        </div>
+        
+        <h3>9.2 Integrated Form and Application</h3>
+        <p>The integrated form is used to find $\Delta G$ at a new temperature ($T_2$):</p>
+        <div class="math-block">
+            $$\mathbf{\frac{\Delta G_2}{T_2} - \frac{\Delta G_1}{T_1} = - \Delta H \left(\frac{1}{T_2} - \frac{1}{T_1}\right)}$$
+        </div>
+        
+        <div class="example">
+            <span class="question">Solved Example: Gibbs–Helmholtz</span>
+            <p>Problem: $\Delta G = -10 \text{ kJ/mol}$ at $300 \text{ K}$. $\Delta H = -50 \text{ kJ/mol}$. Calculate $\Delta G_2$ at $350 \text{ K}$.</p>
+            $$\frac{\Delta G_2}{350} - \frac{-10}{300} = - (-50) \left(\frac{1}{350} - \frac{1}{300}\right)$$
+            $$\Delta G_2 \approx \mathbf{-20.0 \text{ kJ/mol}}$$
+        </div>
+    </div>
+    
+    <footer>
+        <p style="text-align: center; color: #777; margin-top: 30px;">You've got this! 💜</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

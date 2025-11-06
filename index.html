@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Captain's Chemistry Notes</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Styling */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec; /* Softest Pink */
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 90%;
+            margin: auto;
+            padding: 20px 10px;
+        }
+
+        /* Header/Title Styling - Cute and not too large */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #ffcdd2, #e1bee7); /* Light, gentle gradient */
+            color: #4a148c; /* Dark Purple for contrast */
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1.main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2em; /* Cute size, not overwhelming */
+            margin: 0;
+        }
+
+        p.cute-line {
+            font-size: 1.1em;
+            margin-top: 5px;
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        /* Unit Button Styling */
+        .unit-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 15px; /* Spacing between unit buttons */
+        }
+        
+        /* General button style */
+        .unit-list li a {
+            display: flex; /* Use flexbox for centering content */
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff; /* White background for clean look */
+            padding: 15px;
+            height: 60px; /* Uniform height for cute buttons */
+            text-decoration: none;
+            color: #d81b60; /* Deep pink color for text */
+            border-radius: 25px; /* Super cute rounded corners! */
+            border: 2px solid #ff4081; /* Pink border */
+            box-shadow: 0 4px 6px rgba(255, 64, 129, 0.2); /* Soft shadow matching the accent color */
+            transition: all 0.2s ease-in-out;
+            font-weight: 700;
+            font-size: 1em;
+            letter-spacing: 0.5px;
+        }
+
+        .unit-list li a:hover {
+            background-color: #ffebee; /* Very light hover pink */
+            transform: scale(1.03); /* Subtle zoom effect */
+            box-shadow: 0 6px 10px rgba(255, 64, 129, 0.3);
+        }
+        
+        /* Custom styles for the 6 unit buttons (you can adjust these colors) */
+        .unit-list li:nth-child(1) a { background-color: #fff0f5; } /* Lavender Blush */
+        .unit-list li:nth-child(2) a { background-color: #f4ff81; border-color: #cddc39; color: #689f38; } /* Lime Accent */
+        .unit-list li:nth-child(3) a { background-color: #e0f7fa; border-color: #4dd0e1; color: #00838f; } /* Cyan Accent */
+        .unit-list li:nth-child(4) a { background-color: #fff3e0; border-color: #ffb74d; color: #ff9800; } /* Amber Accent */
+        .unit-list li:nth-child(5) a { background-color: #f3e5f5; border-color: #ce93d8; color: #8e24aa; } /* Light Purple */
+        .unit-list li:nth-child(6) a { background-color: #e8f5e9; border-color: #a5d6a7; color: #388e3c; } /* Light Green */
+        
+        
+        /* Responsive Grid (for wider screens) */
+        @media (min-width: 600px) {
+            .container {
+                max-width: 650px;
+            }
+            .unit-list {
+                grid-template-columns: 1fr 1fr; /* Two columns on wider screens */
+            }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9em;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="main-title">Chemistry Notes 🌸</h1>
+        <p class="cute-line">Notes for the Sweetest Captain ✨</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="unit-list">
+            <li><a href="unit1.html">Unit 1: Transition Elements (d-Block)</a></li>
+            
+            <li><a href="unit2.html">Unit 2: Coordination Chemistry-I</a></li>
+            <li><a href="unit3.html">Unit 3: Halides</a></li>
+            <li><a href="unit4.html">Unit 4: Alcohols and Phenols</a></li>
+            <li><a href="unit5.html">Unit 5: Thermodynamics II</a></li>
+            <li><a href="unit6.html">Unit 6: </a></li>
+            
+            <li style="grid-column: 1 / -1;"><a href="sample_papers.html" style="background-color: #ffecb3; border-color: #ffa000; color: #f57c00; font-size: 1.1em;">📝 Practice Papers & Extras! 💡</a></li>
+        </div>
+        
+    </div>
+
+    <footer>
+        Made with captain's wishes and caffeine. You've got this! 
+    </footer>
+
+</body>
+</html>
