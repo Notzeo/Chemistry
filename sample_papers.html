@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry Sample Papers - Practice Q&A</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles */
+        body { font-family: "Inter", sans-serif; background-color: #f7f9fc; }
+        .katex { font-size: 1.1em; } /* Slightly larger font for math */
+        .qa-card { transition: all 0.2s; }
+        .qa-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+
+        /* Style the summary (question) for better visibility */
+        .question-summary {
+            cursor: pointer;
+            padding: 1rem 1.5rem;
+            background-color: #eef2ff; /* Lighter purple background */
+            border-radius: 0.5rem;
+            font-weight: 600;
+            color: #312e81; /* Darker text */
+            transition: background-color 0.15s ease-in-out;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .question-summary:hover {
+            background-color: #e0e7ff;
+        }
+
+        /* Style the answer content */
+        .answer-content {
+            padding: 1rem 1.5rem 1.5rem 1.5rem;
+            background-color: #ffffff;
+            border-bottom-left-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            border-top: 2px solid #c7d2fe;
+            line-height: 1.7;
+        }
+
+        /* Hide default marker for details/summary, use custom arrow */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .section-tab {
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        /* Active class styling is handled by JS for more dynamic control */
+    </style>
+    <!-- Load KaTeX CSS and JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+</head>
+<body class="min-h-screen">
+    <div id="app" class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <header class="text-center mb-12 bg-white p-6 shadow-xl rounded-xl border-t-4 border-indigo-600">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-2">
+                Chemistry Sample Paper
+            </h1>
+            <p class="text-xl text-indigo-600 font-medium">
+                Inorganic, Organic, and Physical Chemistry Practice Questions
+            </p>
+            <p class="text-sm text-gray-500 mt-2">
+                Click on any question to reveal the detailed solution.
+            </p>
+        </header>
+
+        <!-- Section Navigation Tabs -->
+        <div class="mb-8 border-b border-gray-200">
+            <nav class="-mb-px flex space-x-8" id="section-tabs">
+                <button data-section="inorganic" class="section-tab whitespace-nowrap py-3 px-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">Section A: Inorganic Chemistry</button>
+                <button data-section="organic" class="section-tab whitespace-nowrap py-3 px-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">Section B: Organic Chemistry</button>
+                <button data-section="physical" class="section-tab whitespace-nowrap py-3 px-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">Section C: Physical Chemistry</button>
+            </nav>
+        </div>
+
+        <!-- Content Area -->
+        <div id="content-container">
+            <!-- Content will be rendered here by JavaScript -->
+        </div>
+
+    </div>
+
+    <script>
+        // Use an empty string for API Key since we are not making external LLM calls here.
+        const apiKey = "";
+
+        // --- Data Structure for Questions and Answers ---
+        // Note: LaTeX commands are double-escaped (e.g., \text becomes \\text) for proper parsing in JavaScript string
+        const sectionsData = [
+            {
+                id: 'inorganic',
+                title: 'Section A: Inorganic Chemistry',
+                units: [
+                    { name: 'Unit 1: Chemistry of Transition Elements', questions: [
+                        { qNo: 'Q1.', q: 'Explain the electronic configuration anomaly of Chromium ($\\text{Cr}$) and Copper ($\\text{Cu}$) in the 3d transition series and justify the increased stability of these configurations.', a: 'Chromium ($\\text{Cr}, \\text{Z}=24$): Expected: [$\\text{Ar}$] $3\\text{d}^4 4\\text{s}^2$. Actual: [$\\text{Ar}$] $3\\text{d}^5 4\\text{s}^1$. Copper ($\\text{Cu}, \\text{Z}=29$): Expected: [$\\text{Ar}$] $3\\text{d}^9 4\\text{s}^2$. Actual: [$\\text{Ar}$] $3\\text{d}^{10} 4\\text{s}^1$. The actual configurations provide either a half-filled ($\\text{d}^5$) or a completely filled ($\\text{d}^{10}$) set of d-orbitals, which confers extra stability due to symmetry and maximum exchange energy.' },
+                        { qNo: 'Q2.', q: 'Compare the atomic and ionic radii trends across the first transition series (3d). Why are the atomic radii of 4d and 5d elements found to be nearly identical in the same vertical group?', a: '3d Trend: Atomic radius generally decreases from $\\text{Sc}$ to $\\text{Cr}$, remains nearly constant from $\\text{Mn}$ to $\\text{Ni}$, and slightly increases at $\\text{Cu}$ and $\\text{Zn}$. 4d/5d Comparison: The atomic radii of elements in the 4d and 5d series (e.g., $\\text{Zr}/\\text{Hf}$ or $\\text{Nb}/\\text{Ta}$) are nearly identical due to the \\textbf{Lanthanide Contraction}, which is the poor shielding of the $4\\text{f}$ electrons causing a higher effective nuclear charge in the 5d elements.' },
+                        { qNo: 'Q3.', q: 'Calculate the spin-only magnetic moment ($\\mu_{\\text{s}}$) for a high-spin complex of Iron (III) ($\\text{Fe}^{3+}$ ($\\text{Z}=26$)). Write the formula used and state its unit.', a: 'Electronic Configuration: $\\text{Fe}^{3+}$ is [$\\text{Ar}$] $3\\text{d}^5$. For high spin, it has 5 unpaired electrons ($\\text{n}=5$). Formula: $\\mu_{\\text{s}} = \\sqrt{\\text{n}(\\text{n}+2)}$ B.M. Calculation: $\\mu_{\\text{s}} = \\sqrt{5(5+2)} = \\sqrt{35} \\approx \\mathbf{5.92 \\text{ B.M.}}$ (Bohr Magnetons).' },
+                        { qNo: 'Q4.', q: 'Explain why compounds of $\\text{Sc}^{3+}$ are colorless, while those of $\\text{Ti}^{3+}$ are intensely colored in aqueous solution.', a: '$\\text{Sc}^{3+}$ has the configuration [$\\text{Ar}$] $3\\text{d}^0$. It has no $d$ electrons, so $\\text{d-d}$ electronic transitions (which cause color) are impossible. $\\text{Ti}^{3+}$ has the configuration [$\\text{Ar}$] $3\\text{d}^1$. It contains one $d$ electron which can be easily excited from a lower energy $d$-orbital to a higher energy $d$-orbital (d-d transition) by absorbing visible light, making the complex colored (usually purple).' },
+                        { qNo: 'Q5.', q: 'Give one example and explain the role of transition metals in heterogeneous catalysis. Why are they particularly suited for this role?', a: 'Example: Iron (Fe) in the Haber process ($\\text{N}_2 + 3\\text{H}_2 \\xrightarrow{\\text{Fe}} 2\\text{NH}_3$). Role: Transition metals use their \\textbf{multiple oxidation states} and the availability of \\textbf{vacant $d$-orbitals} to form temporary bonds with reactant molecules. This lowers the activation energy of the reaction. The variable oxidation states allow them to cycle through reaction intermediates.' },
+                        { qNo: 'Q6.', q: 'Compare the stability of the $+2$ oxidation state of $\\text{Fe}$ and $\\text{Zn}$ in aqueous solution. Why does $\\text{Zn}$ exhibit only the $+2$ oxidation state?', a: '$\\text{Fe}^{2+}$ vs. $\\text{Zn}^{2+}$: $\\text{Zn}$ exhibits only $+2$ ($3\\text{d}^{10}$ configuration) because the filled $3\\text{d}^{10}$ configuration is highly stable and requires very high energy to remove a third electron. $\\text{Fe}$ exhibits stable $+2$ ($3\\text{d}^6$) and $+3$ ($3\\text{d}^5$) states; $\\text{Fe}^{3+}$ is slightly more stable due to the half-filled $3\\text{d}^5$ configuration.' },
+                        { qNo: 'Q7.', q: 'Discuss the general trend in melting and boiling points across the 3d transition series, highlighting the role of metallic bonding and the number of unpaired $d$ electrons.', a: 'The M.P. and B.P. are generally high and show a rising trend up to the middle of the series ($\\text{V}, \\text{Cr}$), then drop sharply at $\\text{Mn}$ and $\\text{Zn}$. This is because the strength of metallic bonding is proportional to the number of \\textbf{unpaired $d$ electrons} ($\\text{d}^1$ to $\\text{d}^5$) available for strong interatomic forces. $\\text{Mn}$ has a $3\\text{d}^54\\text{s}^2$ structure with a complex crystal lattice, and $\\text{Zn}$ has a $3\\text{d}^{10}$ configuration with weak metallic bonding.' },
+                        { qNo: 'Q8.', q: 'List four factors that favor the formation of stable complex compounds by transition elements.', a: '1. \\textbf{High Nuclear Charge/Small Size of Cation}: Facilitates the donation of lone pairs from ligands. 2. \\textbf{Availability of Vacant $d$ Orbitals}: Allows formation of metal-ligand bonds. 3. \\textbf{Variable Oxidation States}: Allows the metal to participate in back-bonding or redox reactions. 4. \\textbf{High $\\text{IE}$ (but not too high)}: Allows easy formation of the metal ion.' },
+                        { qNo: 'Q9.', q: 'Compare the maximum stable oxidation states of the Group 6 elements $\\text{Cr}, \\text{Mo}$, and $\\text{W}$. Account for the increased stability of higher oxidation states moving down the group.', a: 'Max Stable Oxidation States: $\\text{Cr} (+6), \\text{Mo} (+6), \\text{W} (+6)$. Comparison: While all show $+6$, the stability of the maximum oxidation state \\textbf{increases down the group} ($\\text{W}^{+6} > \\text{Mo}^{+6} > \\text{Cr}^{+6}$). This is because heavier elements (4d and 5d) can utilize their $4\\text{d}, 5\\text{s}$ and $5\\text{d}, 6\\text{s}$ orbitals for bonding more easily, and the energy gap between s and d orbitals decreases.' },
+                        { qNo: 'Q10.', q: 'What is Lanthanide Contraction? Explain how it influences the chemical and physical properties of 4d and 5d transition elements.', a: 'Lanthanide Contraction: The gradual decrease in atomic and ionic radii across the Lanthanide series ($\\text{Ce}$ to $\\text{Lu}$) due to the \\textbf{poor shielding effect} of the inner $4\\text{f}$ electrons. Influence: It causes the $5\\text{d}$ elements to have nearly the same size as their corresponding $4\\text{d}$ analogues, resulting in very similar properties (e.g., density, $\\text{IE}$) and making their separation difficult.' }
+                    ]},
+                    { name: 'Unit 2: Coordination Chemistry-I', questions: [
+                        { qNo: 'Q1.', q: 'Write the IUPAC names for the following coordination compounds: (a) $[\\text{Co}(\\text{NH}_3)_5\\text{Cl}]\\text{Cl}_2$ and (b) $\\text{K}_3[\\text{Fe}(\\text{CN})_6]$.', a: '(a) \\textbf{Pentaamminechloridocobalt(III) chloride}. (b) \\textbf{Potassium hexacyanidoferrate(II)}.' },
+                        { qNo: 'Q2.', q: 'State the four main postulates of Werner\'s theory for coordination compounds. Explain what primary and secondary valencies represent.', a: 'Postulates: 1. Metals exhibit two types of valency: \\textbf{Primary} (ionizable, corresponds to O.S.) and \\textbf{Secondary} (non-ionizable, corresponds to C.N.). 2. Secondary valencies are satisfied by ligands and point to fixed positions in space (geometry). 3. Primary valency is non-directional. Verification: $\\text{CoCl}_3 \\cdot 6\\text{NH}_3$ reacts with $\\text{AgNO}_3$ to give $3 \\text{ moles}$ of $\\text{AgCl}$, confirming that $3 \\text{ moles}$ of $\\text{Cl}^{-}$ are ionizable (Primary Valency).' },
+                        { qNo: 'Q3.', q: 'Calculate the Effective Atomic Number ($\\text{EAN}$) for the central metal atom in $\\text{K}_4[\\text{Fe}(\\text{CN})_6]$. Does it obey the 18-electron rule?', a: 'EAN Calculation for $[\\text{Fe}(\\text{CN})_6]^{4-}$: $\\text{Fe}$ is in $+2$ oxidation state. $$\\text{EAN} = (\\text{Atomic No. of } \\text{Fe}) - (\\text{O.S.}) + (2 \\times \\text{C.N.})$$ $\\text{EAN} = 26 - 2 + (2 \\times 6) = 24 + 12 = \\mathbf{36}$. 18-Electron Rule: $\\text{EAN} = 36$ matches the atomic number of the next noble gas ($\\text{Kr}$), so the complex obeys the \\textbf{18-electron rule} and is predicted to be stable.' },
+                        { qNo: 'Q4.', q: 'Define and give a specific example for the following terms: (a) Coordination Sphere and (b) Ambidentate Ligand.', a: '(a) \\textbf{Coordination Sphere}: The central metal atom/ion and the ligands directly attached to it, enclosed in a bracket, which behaves as a single unit (e.g., $[\\text{Co}(\\text{NH}_3)_6]^{3+}$ in $\\text{Cl}_3$). (b) \\textbf{Ambidentate Ligand}: A monodentate ligand that can coordinate to the metal ion through two different atoms (e.g., $\\text{NO}_2^{-}$ can bind through N (nitro) or O (nitrito)).' },
+                        { qNo: 'Q5.', q: 'Using Valence Bond Theory (VBT), predict the hybridization, geometry, and magnetic property (diamagnetic/paramagnetic) of the complex ion $[\\text{Ni}(\\text{CN})_4]^{2-}$.', a: 'Complex: $[\\text{Ni}(\\text{CN})_4]^{2-}$. $\\text{Ni}$ in $+2$ state ($3\\text{d}^8$). $\\text{CN}^{-}$ is a \\textbf{strong field ligand}. Hybridization: $\\text{dsp}^2$. Geometry: \\textbf{Square Planar}. Magnetic Property: Electrons pair up due to $\\text{CN}^{-}$. It has 0 unpaired electrons, making it \\textbf{Diamagnetic}.' },
+                        { qNo: 'Q6.', q: 'Apply Valence Bond Theory (VBT) to the complex ion $[\\text{CoF}_6]^{3-}$. Determine its hybridization, geometry, and magnetic property, assuming a high-spin configuration.', a: 'Complex: $[\\text{CoF}_6]^{3-}$. $\\text{Co}$ in $+3$ state ($3\\text{d}^6$). $\\text{F}^{-}$ is a \\textbf{weak field ligand} (high spin). Hybridization: $\\text{sp}^3\\text{d}^2$. Geometry: \\textbf{Octahedral}. Magnetic Property: Electrons do not pair up. It has 4 unpaired electrons, making it \\textbf{Paramagnetic}.' },
+                        { qNo: 'Q7.', q: 'Define a Chelate and explain the "Chelate Effect." Discuss the thermodynamic origin of this enhanced stability in chelate complexes.', a: 'Chelate: A complex formed when a multidentate ligand binds to the central metal atom through two or more donor atoms to form a ring structure. Chelate Effect: The phenomenon of enhanced stability of a chelate complex compared to a complex with monodentate ligands. Thermodynamic Origin: The chelate effect is primarily an \\textbf{entropy-driven} process. When a polydentate ligand replaces several monodentate ligands, the number of independent species in solution increases, leading to a large positive change in entropy ($\\Delta\\text{S} > 0$), which makes $\\Delta\\text{G} = \\Delta\\text{H} - \\text{T}\\Delta\\text{S}$ more negative.' },
+                        { qNo: 'Q8.', q: 'The stability constant for $[\\text{Cd}(\\text{en})_3]^{2+}$ is much higher than for $[\\text{Cd}(\\text{NH}_3)_6]^{2+}$ (where $\\text{en} = \\text{ethylenediamine}$). Explain why.', a: 'Ethylenediamine ($\\text{en}$) is a bidentate ligand that forms stable \\textbf{chelate rings} with the $\\text{Cd}^{2+}$ ion, while $\\text{NH}_3$ is a monodentate ligand. The \\textbf{chelate effect}, which is entropically favorable, leads to a much higher stability constant for the $\\text{en}$ complex.' },
+                        { qNo: 'Q9.', q: 'List and briefly discuss four key factors (other than the Chelate Effect) that contribute to the thermodynamic stability of a coordination complex.', a: '1. \\textbf{Charge of the Metal Ion (O.S.)}: Higher charge leads to stronger electrostatic attraction with the ligand and greater stability. 2. \\textbf{Size of the Metal Ion}: Smaller size leads to a higher charge density and greater stability. 3. \\textbf{Nature of Ligand (Basicity)}: More basic ligands form stronger bonds. 4. \\textbf{Crystallographic Field Stabilization Energy (CFSE)}: Complexes with high CFSE are thermodynamically more stable.' },
+                        { qNo: 'Q10.', q: 'Werner proposed that in the complex $\\text{CoCl}_3 \\cdot 5\\text{NH}_3$, one chloride ion is ionizable, while two are not. Draw the structure based on Werner\'s theory, showing primary and secondary valencies.', a: 'Structure: $[\\text{Co}(\\text{NH}_3)_5\\text{Cl}]^{2+}\\text{Cl}_2^{-}$ Primary Valencies (Ionizable): The two $\\text{Cl}$ ions outside the coordination sphere. Secondary Valencies (Non-ionizable): The five $\\text{NH}_3$ groups and one $\\text{Cl}$ group directly bonded to $\\text{Co}$. ($\\text{C.N.}=6$).' }
+                    ]
+            }
+                ]
+            },
+            {
+                id: 'organic',
+                title: 'Section B: Organic Chemistry',
+                units: [
+                    { name: 'Unit 3: Halides', questions: [
+                        { qNo: 'Q1.', q: 'Draw the complete mechanism for the $\\text{S}_{\\text{N}}1$ reaction of $tert$-butyl bromide with water ($\\text{H}_2\\text{O}$), clearly showing the carbocation intermediate and the rate-determining step.', a: '$\\text{S}_{\\text{N}}1$ Mechanism: Step 1 (\\textbf{Rate-determining}): Heterolysis of the $\\text{C}-\\text{Br}$ bond to form a planar $3^\\circ$ carbocation (slow). Step 2: Nucleophilic attack by $\\text{H}_2\\text{O}$ on the carbocation (fast). Step 3: Deprotonation to yield the final alcohol product. $(\\text{CH}_3)_3\\text{C}-\\text{Br} \\xrightarrow{\\text{slow}} (\\text{CH}_3)_3\\text{C}^{+} + \\text{Br}^{-} \\xrightarrow{\\text{fast}} (\\text{CH}_3)_3\\text{C}-\\text{OH}_2^{+} \\rightarrow (\\text{CH}_3)_3\\text{C}-\\text{OH}$' },
+                        { qNo: 'Q2.', q: 'Draw the $\\text{S}_{\\text{N}}2$ mechanism for the reaction of $1$-bromoethane with sodium hydroxide ($\\text{NaOH}$), illustrating the transition state and the stereochemical outcome (inversion).', a: '$\\text{S}_{\\text{N}}2$ Mechanism: The $\\text{OH}^{-}$ nucleophile attacks the $\\text{C}$ atom from the backside (opposite to the leaving group, $\\text{Br}^{-}$) in a single, concerted step. A high-energy pentavalent \\textbf{transition state} is formed where $\\text{C}$ is partially bonded to both $\\text{OH}$ and $\\text{Br}$. This process leads to \\textbf{inversion of configuration} (Walden Inversion). $\\text{HO}^{-} + \\text{CH}_3\\text{CH}_2\\text{Br} \\rightarrow [\\delta^{-}\\text{HO} \\cdots \\text{CH}_2\\text{CH}_3 \\cdots \\text{Br}\\delta^{-}]^{\\ddagger} \\rightarrow \\text{CH}_3\\text{CH}_2\\text{OH} + \\text{Br}^{-}$' },
+                        { qNo: 'Q3.', q: 'Draw and fully label the energy profile diagram for a typical $\\text{S}_{\\text{N}}1$ reaction. Indicate the reactants, products, transition state(s), and intermediate(s).', a: '$\\text{S}_{\\text{N}}1$ Energy Profile: The diagram will show \\textbf{two peaks} (Transition States, $\\text{TS}_1$ and $\\text{TS}_2$) and \\textbf{one valley} (Intermediate, the carbocation). The first peak ($\\text{TS}_1$) is higher than the second, representing the highest energy barrier and thus the rate-determining step (carbocation formation).' },
+                        { qNo: 'Q4.', q: 'Draw and fully label the energy profile diagram for a typical $\\text{S}_{\\text{N}}2$ reaction. Indicate the reactants, products, and the single transition state.', a: '$\\text{S}_{\\text{N}}2$ Energy Profile: The diagram will show \\textbf{one single, high peak} (the Transition State, $\\text{TS}$), and no valleys between reactants and products. This reflects the single, concerted step where the bond breaking and bond forming occur simultaneously. The height of the peak is the activation energy.' },
+                        { qNo: 'Q5.', q: 'Explain the order of reactivity for $\\text{S}_{\\text{N}}2$ reactions among $1^\\circ, 2^\\circ$, and $3^\\circ$ alkyl halides. What is the dominant factor that governs this trend?', a: 'Reactivity Order: $\\mathbf{CH_3\\text{X} > 1^\\circ > 2^\\circ > 3^\\circ}$. Dominant Factor: \\textbf{Steric Hindrance}. $\\text{S}_{\\text{N}}2$ requires backside attack. As the number of alkyl substituents around the $\\text{C}$ atom increases ($1^\\circ \\rightarrow 3^\\circ$), the approach of the nucleophile is increasingly blocked, making the transition state too crowded and thus less favorable.' },
+                        { qNo: 'Q6.', q: 'Explain the order of reactivity for $\\text{S}_{\\text{N}}1$ reactions among $1^\\circ, 2^\\circ$, and $3^\\circ$ alkyl halides. What is the dominant factor that governs this trend?', a: 'Reactivity Order: $\\mathbf{3^\\circ > 2^\\circ > 1^\\circ > CH_3\\text{X}}$. Dominant Factor: \\textbf{Carbocation Stability}. The $\\text{S}_{\\text{N}}1$ mechanism proceeds via a carbocation intermediate, and the stability order of carbocations is $3^\\circ > 2^\\circ > 1^\\circ$. A more stable intermediate leads to a lower activation energy for its formation ($\\text{TS}_1$), increasing the reaction rate.' },
+                        { qNo: 'Q7.', q: 'Explain why vinyl chloride ($\\text{CH}_2=\\text{CHCl}$) is unreactive toward nucleophilic substitution reactions compared to ethyl chloride ($\\text{CH}_3\\text{CH}_2\\text{Cl}$).', a: 'Similar to aryl halides, the $\\text{C}_{\\text{vinyl}}-\\text{X}$ bond in vinyl halides has \\textbf{partial double bond character} due to resonance involving the $\\text{C}=\\text{C}$ double bond and the halogen\'s lone pair. Additionally, the carbon atom is $\\text{sp}^2$ hybridized, which is more electronegative than $\\text{sp}^3$ carbon, making the $\\text{C}$ atom less susceptible to nucleophilic attack.' },
+                        { qNo: 'Q8.', q: 'Explain why aryl halides (e.g., chlorobenzene) are less reactive towards nucleophilic substitution compared to alkyl halides.', a: 'The lone pair of electrons on the $\\text{Cl}$ atom in aryl halides (like chlorobenzene) participates in \\textbf{resonance} with the benzene ring. This resonance results in the $\\text{C}_{\\text{aryl}}-\\text{X}$ bond acquiring partial double bond character, making it shorter, stronger, and much harder to break than a typical $\\text{C}_{\\text{alkyl}}-\\text{X}$ single bond.' },
+                        { qNo: 'Q9.', q: 'When an optically active $2^\\circ$ alkyl halide undergoes (a) $\\text{S}_{\\text{N}}1$ reaction and (b) $\\text{S}_{\\text{N}}2$ reaction, what is the stereochemical outcome in each case? Justify your answer.', a: '(a) $\\text{S}_{\\text{N}}1$: \\textbf{Racemization} (partial). The planar carbocation intermediate allows the nucleophile to attack from either face with roughly equal probability, yielding a mixture of enantiomers. (b) $\\text{S}_{\\text{N}}2$: \\textbf{Inversion of configuration} (Walden Inversion). The backside attack mechanism forces the other groups around the carbon to flip their positions.' },
+                        { qNo: 'Q10.', q: 'Discuss the effect of the solvent on the reaction mechanism: (a) Protic solvents favor which mechanism, and why? (b) Aprotic solvents favor which mechanism, and why?', a: '(a) \\textbf{Protic Solvents} ($\\text{H}_2\\text{O}, \\text{R}-\\text{OH}$): Favor $\\text{S}_{\\text{N}}1$. They stabilize the intermediate carbocation and the leaving group ($\\text{X}^{-}$) through hydrogen bonding, lowering the energy of $\\text{TS}_1$. (b) \\textbf{Aprotic Solvents} (DMSO, Acetone): Favor $\\text{S}_{\\text{N}}2$. They solvate the cation but not the nucleophile, leaving the nucleophile "naked" and highly reactive, thus accelerating the single-step $\\text{S}_{\\text{N}}2$ process.' }
+                    ]},
+                    { name: 'Unit 4: Alcohols and Phenols', questions: [
+                        { qNo: 'Q1.', q: 'Describe the oxidative cleavage of $vic$-ethane-1,2-diol (ethylene glycol) using periodic acid ($\\text{HIO}_4$). Write the balanced reaction equation and name the product(s).', a: 'Reaction: Ethane-1,2-diol is cleaved at the $\\text{C}-\\text{C}$ bond between the two hydroxyl groups. Reagent: Periodic acid ($\\text{HIO}_4$). Equation: $\\text{HO}-\\text{CH}_2-\\text{CH}_2-\\text{OH} + \\text{HIO}_4 \\rightarrow 2\\text{HCHO} + \\text{HIO}_3 + \\text{H}_2\\text{O}$. Products: \\textbf{Two molecules of Formaldehyde (Methanal)}.' },
+                        { qNo: 'Q2.', q: 'Explain the mechanism of the Pinacol-Pinacolone rearrangement. Start with pinacol (2,3-dimethylbutane-2,3-diol) and show the formation of the carbocation and the $1,2$-methyl shift.', a: 'Mechanism: Pinacol is protonated on one $\\text{–OH}$ group, which then leaves as $\\text{H}_2\\text{O}$ to form a $\\text{3}^\\circ$ carbocation. The unstable carbocation then undergoes a \\textbf{1,2-methyl shift} (rearrangement) from the adjacent carbon to the electron-deficient carbon. The resulting intermediate loses a proton to yield \\textbf{Pinacolone} (3,3-dimethylbutan-2-one), a ketone.' },
+                        { qNo: 'Q3.', q: 'Compare the acidic strengths of Water, Ethanol, and Phenol. Arrange them in decreasing order of acidity and provide a justification for this order.', a: 'Decreasing Acidity Order: \\textbf{Phenol > Water > Ethanol}. Justification: Phenol is most acidic because its conjugate base (phenoxide ion) is \\textbf{resonance stabilized}. Water is more acidic than Ethanol because the alkyl group ($\\text{CH}_3\\text{CH}_2-$) in ethanol is electron-donating, which destabilizes the ethoxide ion and makes the alcohol a weaker acid than water.' },
+                        { qNo: 'Q4.', q: 'Explain why phenol is significantly more acidic than cyclohexanol. Use resonance structures to illustrate the stability of the phenoxide ion.', a: 'Phenol ($\\text{p}K_a \\approx 10$) is more acidic than Cyclohexanol ($\\text{p}K_a \\approx 18$) because the resulting \\textbf{phenoxide ion} can delocalize its negative charge over the entire aromatic ring via \\textbf{resonance}, substantially increasing its stability. The cyclohexoxide ion cannot undergo resonance and is only destabilized by the inductive effect of the alkyl ring.' },
+                        { qNo: 'Q5.', q: 'Write the complete reaction and the mechanism (showing the formation of the reactive intermediate) for the Reimer-Tiemann reaction of phenol.', a: 'Reaction: Phenol reacts with Chloroform ($\\text{CHCl}_3$) in the presence of a strong base ($\\text{NaOH}$ or $\\text{KOH}$) to introduce an aldehyde ($\\text{–CHO}$) group, predominantly at the $\\text{ortho}$ position. Product: \\textbf{Salicylaldehyde} (2-hydroxybenzaldehyde). Intermediate: The base generates the nucleophilic phenoxide ion, and $\\text{CHCl}_3$ generates the highly reactive electrophilic intermediate, \\textbf{Dichlorocarbene} ($\\text{:} \\text{CCl}_2$).' },
+                        { qNo: 'Q6.', q: 'State the reaction conditions and the products formed in the Fries rearrangement of Phenyl Acetate. How is the product ratio controlled by temperature?', a: 'Reaction: Phenyl Acetate is treated with $\\text{AlCl}_3$ (Lewis Acid) as a catalyst. Products: It rearranges to form $\\text{o}$-hydroxyacetophenone and $\\text{p}$-hydroxyacetophenone. Product Control: \\textbf{Low Temperature} favors the formation of the $\\text{p}$-product (Kinetic Control), while \\textbf{High Temperature} favors the formation of the $\\text{o}$-product (Thermodynamic Control).' },
+                        { qNo: 'Q7.', q: 'Explain the term $\\text{ortho/para}$ directing effect of the hydroxyl group ($\\text{–OH}$) in phenols toward Electrophilic Aromatic Substitution ($\\text{EAS}$).', a: 'The hydroxyl group ($\\text{–OH}$) is an \\textbf{activating group} because the lone pair of electrons on the oxygen atom can be donated into the $\\pi$ system of the ring via resonance ($\\mathbf{+\\text{R} \\text{ effect}}$). This increases electron density at the $\\text{ortho}$ and $\\text{para}$ positions, making them highly susceptible to attack by an electrophile (EAS).' },
+                        { qNo: 'Q8.', q: 'Write the reaction for the Gatterman Synthesis and the Houben-Hoesch Reaction involving a phenol. State the difference in the reagent used for each formylation/acylation.', a: 'Gatterman Synthesis: Uses $\\text{HCN} + \\text{HCl}$ in the presence of a Lewis acid ($\\text{AlCl}_3$) for \\textbf{formylation} (introduction of $\\text{–CHO}$). Houben-Hoesch Reaction: Uses a nitrile ($\\text{RCN}$) and $\\text{HCl}$ in the presence of a Lewis acid ($\\text{ZnCl}_2$ or $\\text{AlCl}_3$) for \\textbf{acylation} (introduction of $\\text{–COR}$). The difference is the \\textbf{carbon source} ($\\text{HCN}$ vs $\\text{RCN}$).' },
+                        { qNo: 'Q9.', q: 'Describe the Lederer-Manasse reaction (base-catalyzed condensation) of phenol with formaldehyde. Write the reaction equation showing the formation of the initial product.', a: 'Reaction: Phenol and Formaldehyde ($\\text{HCHO}$) react in the presence of acid or base to form $\\text{ortho}$ and $\\text{para}$ hydroxymethylphenols. These then condense (polymerize) to form linear polymers called Novolac or cross-linked polymers like Bakelite. $\\text{C}_6\\text{H}_5\\text{OH} + \\text{HCHO} \\xrightarrow{\\text{Base}} \\text{o}/\\text{p}-\\text{HOCH}_2-\\text{C}_6\\text{H}_4-\\text{OH} + \\text{H}_2\\text{O}$' },
+                        { qNo: 'Q10.', q: 'Write two characteristic chemical reactions of glycerol (propane-1,2,3-triol), focusing on the reactivity of its hydroxyl groups.', a: '1. \\textbf{Reaction with $\\text{HNO}_3$}: Reaction with concentrated nitric acid forms $\\text{glycerol \\ trinitrate}$ (an explosive, also known as nitroglycerin). 2. \\textbf{Reaction with $\\text{KHSO}_4$ (Dehydration)}: Heating with potassium bisulfate causes dehydration to form the pungent, unsaturated aldehyde \\textbf{acrolein} (propenal).' 
+
+                        }
+                    ]
+                    }
+                ]
+            },
+            {
+                id: 'physical',
+                title: 'Section C: Physical Chemistry',
+                units: [
+                    { name: 'Unit 5: Thermodynamics II', questions: [
+                        { qNo: 'Q1.', q: 'State the two primary limitations of the First Law of Thermodynamics that necessitated the introduction of the Second Law.', a: '1. \\textbf{Feasibility/Spontaneity}: The First Law cannot predict whether a process will occur spontaneously (e.g., heat transfer from cold to hot). 2. \\textbf{Directionality}: It cannot predict the direction of a spontaneous change (e.g., gas expanding but not spontaneously compressing).' },
+                        { qNo: 'Q2.', q: 'State the Clausius Inequality ($\\oint \\text{dQ}/\\text{T} \\le 0$) and explain its application in determining the direction of spontaneous change for an isolated system.', a: 'Statement: $\\oint \\frac{\\text{dQ}}{\\text{T}} \\le 0$. Significance: For an isolated system ($\\text{dQ}=0$), the Clausius Inequality requires $\\text{dS}_{\\text{isolated}} \\ge 0$. This means that the entropy of an isolated system must \\textbf{increase} for a spontaneous process (irreversible) or remain zero for a reversible process (equilibrium).' },
+                        { qNo: 'Q3.', q: 'Derive the relationship between standard Gibbs free energy change ($\Delta G^{\\circ}$) and the equilibrium constant ($K_{eq}$).', a: 'The fundamental equation for Gibbs free energy change is $\\Delta G = \\Delta G^{\\circ} + RT \\ln Q$, where $Q$ is the reaction quotient. At equilibrium, $Q=K_{eq}$ and $\\Delta G = 0$. Substituting these values: $0 = \\Delta G^{\\circ} + RT \\ln K_{eq}$, which rearranges to $\\mathbf{\\Delta G^{\\circ} = -RT \\ln K_{eq}}$.' },
+                        { qNo: 'Q4.', q: 'For the reaction $2\\text{A} + \\text{B} \\rightleftharpoons 3\\text{C}$, the concentrations are $[\\text{A}]=0.5 \\text{ M}$, $[\\text{B}]=1.0 \\text{ M}$, and $[\\text{C}]=2.0 \\text{ M}$ at equilibrium. Calculate the equilibrium constant ($K_{\\text{c}}$).', a: 'The equilibrium constant $K_{\\text{c}}$ is given by the expression $K_{\\text{c}} = \\frac{[\\text{C}]^3}{[\\text{A}]^2[\\text{B}]^1}$. Substituting the equilibrium concentrations: $K_{\\text{c}} = \\frac{(2.0)^3}{(0.5)^2(1.0)} = \\frac{8}{0.25 \\times 1} = \\mathbf{32}$ (Unitless or $\\text{M}^{-1}$).' },
+                        { qNo: 'Q5.', q: 'Distinguish between the terms "state function" and "path function" in thermodynamics, providing an example of each.', a: 'A \\textbf{State Function} (e.g., $\\text{H}, \\text{S}, \\text{G}, \\text{U}$) depends only on the initial and final states of the system and not on the path taken. A \\textbf{Path Function} (e.g., $\\text{w}$ [work], $\\text{q}$ [heat]) depends entirely on the specific process or path followed between the initial and final states.' },
+                        { qNo: 'Q6.', q: 'Using Trouton\\\'s rule ($\\Delta S_{\\text{vap}} \\approx 85 \\text{ J mol}^{-1} \\text{K}^{-1}$), estimate the molar enthalpy of vaporization ($\\Delta H_{\\text{vap}}$) for a liquid that boils at $353 \\text{ K}$.', a: 'At the boiling point ($T_{\\text{b}}$), vaporization is an equilibrium process, so $\\Delta G_{\\text{vap}} = 0$. Thus, $\\Delta H_{\\text{vap}} = T_{\\text{b}} \\Delta S_{\\text{vap}}$. $\\Delta H_{\\text{vap}} = (353 \\text{ K}) \\times (85 \\text{ J mol}^{-1} \\text{K}^{-1}) \\approx \\mathbf{30005 \\text{ J mol}^{-1}}$ or $30.01 \\text{ kJ mol}^{-1}$.' },
+                        { qNo: 'Q7.', q: 'For the gaseous equilibrium $\\text{N}_2(\\text{g}) + 3\\text{H}_2(\\text{g}) \\rightleftharpoons 2\\text{NH}_3(\\text{g})$, what is the effect on the position of equilibrium if the total pressure is increased? Justify your answer.', a: 'Increasing the total pressure causes the equilibrium to shift toward the side with \\textbf{fewer moles of gas}. Here, $\\text{Reactant Moles}=4$ and $\\text{Product Moles}=2$. Therefore, the equilibrium shifts to the \\textbf{right} (product side) to reduce the pressure.' },
+                        { qNo: 'Q8.', q: 'Explain the relationship between the standard Gibbs free energy change ($\\Delta G^{\\circ}$) and the spontaneity of a reaction at $298 \\text{ K}$.', a: '1. $\\Delta G^{\\circ} < 0$: Reaction is \\textbf{spontaneous} in the forward direction. 2. $\\Delta G^{\\circ} > 0$: Reaction is non-spontaneous in the forward direction (but spontaneous in the reverse). 3. $\\Delta G^{\\circ} = 0$: Reaction is at \\textbf{equilibrium}.' },
+                        { qNo: 'Q9.', q: 'For the isothermal free expansion of one mole of an ideal gas into a vacuum, determine the values for work done ($\\text{w}$), change in internal energy ($\\Delta \\text{U}$), and heat exchanged ($\\text{q}$).', a: '1. Work done ($\\text{w}$): $\\text{w}=0$ (expansion against vacuum, $P_{\\text{ext}}=0$). 2. Internal Energy ($\\Delta \\text{U}$): $\\Delta \\text{U}=0$ (Isothermal process for an ideal gas, $\\Delta \\text{T}=0$). 3. Heat exchanged ($\\text{q}$): From the First Law ($\\Delta \\text{U}=\\text{q}+\\text{w}$), $\\text{q}=0$.' },
+                        { qNo: 'Q10.', q: 'According to Le Chatelier\\\'s Principle, how does increasing the temperature affect the equilibrium constant ($K_{\\text{c}}$) for an endothermic reaction?', a: 'For an endothermic reaction ($\\Delta \\text{H} > 0$), heat is treated as a reactant. Increasing the temperature will shift the equilibrium to the \\textbf{right} (product side). Since $[\text{Products}]$ increases and $[\text{Reactants}]$ decreases, the equilibrium constant $K_{\\text{c}} = \\frac{[\\text{Products}]}{[\\text{Reactants}]}$ will \\textbf{increase}.' }
+                    ]}
+                ]
+            }
+        ];
+
+        // --- JavaScript Logic for Rendering and Interaction ---
+        const contentContainer = document.getElementById('content-container');
+        const sectionTabs = document.getElementById('section-tabs');
+
+        // Function to render KaTeX math on newly added content
+        function renderMath() {
+            // Use the KaTeX auto-render extension
+            renderMathInElement(document.body, {
+                // Ensure all in-line ($...$) and display ($$...$$) math is rendered
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false }
+                ],
+                // Do not throw an error if a math command fails to parse, just output the source text
+                throwOnError: false
+            });
+        }
+
+        // Function to generate the HTML structure for a given section ID
+        function renderSection(sectionId) {
+            const section = sectionsData.find(s => s.id === sectionId);
+            if (!section) return;
+
+            let html = '';
+
+            // Unit loop
+            section.units.forEach(unit => {
+                html += `<h2 class="text-2xl font-bold text-gray-800 mt-8 mb-6 border-b-2 border-indigo-200 pb-2">${unit.name}</h2>`;
+
+                // Question loop
+                unit.questions.forEach((qa, index) => {
+                    // Using a unique ID for the details element (not strictly needed but good practice)
+                    const detailsId = `${sectionId}-q-${index}`;
+
+                    html += `
+                        <div class="mb-4 qa-card rounded-xl shadow-lg border border-gray-100">
+                            <details id="${detailsId}">
+                                <summary class="question-summary flex items-center justify-between rounded-xl hover:bg-indigo-100">
+                                    <span class="flex-1">
+                                        ${qa.qNo} ${qa.q}
+                                    </span>
+                                    <!-- Custom Arrow Icon (Chevron Down - Lucide/Feather) -->
+                                    <svg class="w-5 h-5 ml-4 text-indigo-600 transition-transform duration-200 details-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </summary>
+                                <div class="answer-content text-gray-700">
+                                    <p class="font-bold text-indigo-700 mb-2 border-b pb-1">Detailed Solution:</p>
+                                    <p>${qa.a}</p>
+                                </div>
+                            </details>
+                        </div>
+                    `;
+                });
+            });
+
+            contentContainer.innerHTML = html;
+            // Apply KaTeX rendering after content is inserted
+            renderMath();
+
+            // Add listener for the details element to control the arrow icon and styling
+            contentContainer.querySelectorAll('details').forEach(details => {
+                const summary = details.querySelector('.question-summary');
+                const icon = details.querySelector('.details-icon');
+
+                // Initial state check for browsers that remember state
+                if (details.open) {
+                    icon.style.transform = 'rotate(180deg)';
+                    summary.classList.remove('rounded-xl');
+                    summary.classList.add('rounded-t-xl', 'rounded-b-none');
+                }
+
+                details.addEventListener('toggle', () => {
+                    if (details.open) {
+                        icon.style.transform = 'rotate(180deg)';
+                        summary.classList.remove('rounded-xl');
+                        summary.classList.add('rounded-t-xl', 'rounded-b-none');
+                    } else {
+                        icon.style.transform = 'rotate(0deg)';
+                        summary.classList.remove('rounded-t-xl', 'rounded-b-none');
+                        summary.classList.add('rounded-xl');
+                    }
+                });
+            });
+        }
+
+        // Function to handle tab clicks
+        function handleTabClick(event) {
+            const target = event.target;
+            const sectionId = target.dataset.section;
+
+            // Check if the target is a button with a section ID
+            if (!sectionId) return;
+
+            // Remove active class from all tabs
+            sectionTabs.querySelectorAll('.section-tab').forEach(tab => {
+                tab.classList.remove('active');
+                tab.classList.remove('border-indigo-600', 'text-indigo-600');
+                tab.classList.add('border-transparent', 'text-gray-500', 'hover:border-gray-300', 'hover:text-gray-700');
+            });
+
+            // Add active class to the clicked tab
+            target.classList.add('active');
+            target.classList.remove('border-transparent', 'text-gray-500', 'hover:border-gray-300', 'hover:text-gray-700');
+            target.classList.add('border-indigo-600', 'text-indigo-600', 'font-semibold');
+
+            // Render the new section
+            renderSection(sectionId);
+        }
+
+        // Attach event listeners to tabs
+        sectionTabs.addEventListener('click', handleTabClick);
+
+        // Initial rendering on page load
+        window.onload = function () {
+            const initialSection = sectionsData[0].id;
+            // Set the first tab as active initially
+            const initialTab = sectionTabs.querySelector(`[data-section="${initialSection}"]`);
+            if (initialTab) {
+                initialTab.classList.add('active', 'border-indigo-600', 'text-indigo-600', 'font-semibold');
+            }
+            renderSection(initialSection);
+        };
+    </script>
+</body>
+</html>
